@@ -31,7 +31,7 @@ const values = [
 
 export default function CoreValues() {
     return (
-        <section className="bg-white py-16 md:py-24">
+        <section className="bg-card py-16 md:py-24">
             <div className={sectionPadding}>
                 <div className="mx-auto mb-12 max-w-xl text-center">
                     <p className={sectionEyebrow}>What we stand for</p>
@@ -41,7 +41,7 @@ export default function CoreValues() {
                 <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
                     {values.map(({ name, description, Icon }) => (
                         <li key={name} className="rounded-3xl bg-surface p-6 ring-1 ring-gray-200 transition-shadow hover:shadow-lg">
-                            <span className="grid size-12 place-items-center rounded-2xl bg-brand-900 text-volt-400">
+                            <span className="grid size-12 place-items-center rounded-2xl bg-brand-900 text-volt-400 dark:bg-brand-800">
                                 <Icon className="size-6" />
                             </span>
                             <h3 className="mt-5 text-lg font-semibold text-gray-900">{name}</h3>

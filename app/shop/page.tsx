@@ -74,7 +74,7 @@ function FilterGroup({ title, options, current, filterKey, filters }: {
                             <Link
                                 href={shopHref(filters, { [filterKey]: option.value, subcategory: undefined })}
                                 aria-current={active ? "true" : undefined}
-                                className={`block rounded-full px-4 py-2 text-sm font-medium transition-colors lg:rounded-xl ${active ? "bg-brand-900 text-white" : "bg-white text-gray-700 ring-1 ring-gray-200 hover:bg-brand-50 lg:bg-transparent lg:ring-0"}`}
+                                className={`block rounded-full px-4 py-2 text-sm font-medium transition-colors lg:rounded-xl ${active ? "bg-ink text-surface" : "bg-card text-gray-700 ring-1 ring-gray-200 hover:bg-brand-50 lg:bg-transparent lg:ring-0"}`}
                             >
                                 {option.label}
                             </Link>
@@ -103,12 +103,12 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
 
     return (
         <div className="pb-20">
-            <div className="border-b border-gray-200 bg-white">
+            <div className="border-b border-gray-200 bg-card">
                 <div className={`${sectionPadding} py-10`}>
                     <nav aria-label="Breadcrumb" className="text-sm text-gray-500">
                         <Link href="/" className="hover:text-brand-700">Home</Link> <span className="mx-1">/</span> <span>Shop</span>
                     </nav>
-                    <h1 className="mt-2 text-3xl font-bold tracking-tight text-brand-900 md:text-4xl">{pageTitle(filters)}</h1>
+                    <h1 className="mt-2 text-3xl font-bold tracking-tight text-ink md:text-4xl">{pageTitle(filters)}</h1>
                     <form action="/shop" className="mt-6 flex max-w-xl items-center gap-2" role="search">
                         {filters.category && <input type="hidden" name="category" value={filters.category} />}
                         {filters.audience && <input type="hidden" name="audience" value={filters.audience} />}
@@ -122,7 +122,7 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
                                 className="input-field rounded-full pl-11"
                             />
                         </label>
-                        <button type="submit" className="h-11 rounded-full bg-brand-900 px-5 text-sm font-semibold text-white hover:bg-brand-700">
+                        <button type="submit" className="h-11 rounded-full bg-ink px-5 text-sm font-semibold text-surface hover:bg-volt-500 hover:text-white">
                             Search
                         </button>
                     </form>
@@ -134,7 +134,7 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
                     <FilterGroup title="Category" options={CATEGORY_OPTIONS} current={filters.category} filterKey="category" filters={filters} />
                     <FilterGroup title="Shop for" options={AUDIENCE_OPTIONS} current={filters.audience} filterKey="audience" filters={filters} />
                     {hasFilters && (
-                        <Link href="/shop" className="text-sm font-semibold text-brand-700 underline underline-offset-4 hover:text-brand-900">
+                        <Link href="/shop" className="text-sm font-semibold text-brand-700 underline underline-offset-4 hover:text-ink">
                             Clear all filters
                         </Link>
                     )}
@@ -157,10 +157,10 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
                     )}
 
                     {data && data.items.length === 0 && (
-                        <div className="rounded-2xl bg-white p-12 text-center ring-1 ring-gray-200">
+                        <div className="rounded-2xl bg-card p-12 text-center ring-1 ring-gray-200">
                             <p className="text-lg font-semibold text-gray-900">Nothing here yet</p>
                             <p className="mt-1 text-sm text-gray-600">We&apos;re stocking up. Check back soon or browse everything we have.</p>
-                            <Link href="/shop" className="mt-5 inline-flex h-11 items-center rounded-full bg-brand-900 px-6 text-sm font-semibold text-white hover:bg-brand-700">
+                            <Link href="/shop" className="mt-5 inline-flex h-11 items-center rounded-full bg-ink px-6 text-sm font-semibold text-surface hover:bg-volt-500 hover:text-white">
                                 Browse all products
                             </Link>
                         </div>
@@ -180,7 +180,7 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
                                             key={page}
                                             href={shopHref(filters, { page: page === 1 ? undefined : String(page) })}
                                             aria-current={page === data.page ? "page" : undefined}
-                                            className={`grid size-10 place-items-center rounded-full text-sm font-semibold ${page === data.page ? "bg-brand-900 text-white" : "bg-white text-gray-700 ring-1 ring-gray-200 hover:bg-brand-50"}`}
+                                            className={`grid size-10 place-items-center rounded-full text-sm font-semibold ${page === data.page ? "bg-ink text-surface" : "bg-card text-gray-700 ring-1 ring-gray-200 hover:bg-brand-50"}`}
                                         >
                                             {page}
                                         </Link>

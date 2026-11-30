@@ -19,7 +19,7 @@ export default function CartPage() {
                 <span className="grid size-16 place-items-center rounded-full bg-brand-50 text-brand-700">
                     <HiOutlineShoppingBag className="size-8" />
                 </span>
-                <h1 className="mt-6 text-3xl font-bold text-brand-900">Your cart is empty</h1>
+                <h1 className="mt-6 text-3xl font-bold text-ink">Your cart is empty</h1>
                 <p className="mt-3 text-gray-600">Find something you love among our gadgets and clothing.</p>
                 <Link href="/shop" className={buttonClasses({ className: "mt-8" })}>Start shopping</Link>
             </div>
@@ -28,11 +28,11 @@ export default function CartPage() {
 
     return (
         <div className={`${sectionPadding} py-10 pb-20`}>
-            <h1 className="text-3xl font-bold tracking-tight text-brand-900 md:text-4xl">Your cart</h1>
+            <h1 className="text-3xl font-bold tracking-tight text-ink md:text-4xl">Your cart</h1>
             <p className="mt-1 text-gray-600">{count} item{count === 1 ? "" : "s"}</p>
 
             <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_380px]">
-                <ul className="divide-y divide-gray-200 rounded-3xl bg-white ring-1 ring-gray-200">
+                <ul className="divide-y divide-gray-200 rounded-3xl bg-card ring-1 ring-gray-200">
                     {items.map((item) => (
                         <li key={item.productId} className="flex gap-4 p-4 sm:p-6">
                             <Link href={`/shop/${item.slug}`} className="relative size-24 shrink-0 overflow-hidden rounded-2xl bg-gray-100 sm:size-28">
@@ -79,7 +79,7 @@ export default function CartPage() {
                     ))}
                 </ul>
 
-                <aside className="h-fit rounded-3xl bg-white p-6 ring-1 ring-gray-200 lg:sticky lg:top-32">
+                <aside className="h-fit rounded-3xl bg-card p-6 ring-1 ring-gray-200 lg:sticky lg:top-32">
                     <h2 className="text-lg font-semibold text-gray-900">Order summary</h2>
                     <dl className="mt-4 space-y-3 text-sm">
                         <div className="flex justify-between">

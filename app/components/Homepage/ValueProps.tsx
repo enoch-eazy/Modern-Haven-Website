@@ -1,28 +1,29 @@
-import { HiOutlineChatBubbleLeftRight, HiOutlineClipboardDocumentCheck, HiOutlineDevicePhoneMobile, HiOutlineTruck } from "react-icons/hi2";
-import Reveal from "@/app/ui/Reveal";
+import Link from "next/link";
+import { HiOutlineChatBubbleLeftRight, HiOutlineClipboardDocumentCheck, HiOutlineTruck } from "react-icons/hi2";
 import { sectionPadding } from "@/app/styles/styles";
 
+/** Practical promises, kept to one slim line each so they don't compete with the hero and marquee. */
 const items = [
-    { icon: HiOutlineDevicePhoneMobile, title: "Gadgets + fashion", text: "Tech and clothing in a single cart" },
-    { icon: HiOutlineTruck, title: "Lagos delivery", text: "Fees shown upfront by landmark" },
-    { icon: HiOutlineClipboardDocumentCheck, title: "Track your orders", text: "See every order's status online" },
-    { icon: HiOutlineChatBubbleLeftRight, title: "Real people", text: "Questions? Call or email us" },
+    { icon: HiOutlineTruck, title: "Lagos delivery", text: "Fees shown upfront", href: "/shop" },
+    { icon: HiOutlineClipboardDocumentCheck, title: "Track your orders", text: "Every status, online", href: "/orders" },
+    { icon: HiOutlineChatBubbleLeftRight, title: "Real people", text: "Call or email us", href: "/contact" },
 ];
 
 export default function ValueProps() {
     return (
-        <section aria-label="Why shop with us" className="bg-white">
-            <ul className={`${sectionPadding} grid grid-cols-2 gap-x-6 gap-y-8 py-10 lg:grid-cols-4`}>
-                {items.map(({ icon: Icon, title, text }, i) => (
-                    <Reveal as="li" key={title} delay={i * 80} className="group flex items-start gap-3.5">
-                        <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-brand-50 text-brand-600 ring-1 ring-brand-100 transition-all duration-300 group-hover:-rotate-6 group-hover:bg-brand-950 group-hover:text-volt-400">
-                            <Icon className="size-6" />
-                        </span>
-                        <div>
-                            <p className="font-semibold text-brand-950">{title}</p>
-                            <p className="text-sm text-gray-600">{text}</p>
-                        </div>
-                    </Reveal>
+        <section aria-label="Why shop with us" className="border-b border-gray-300/60">
+            <ul className={`${sectionPadding} grid divide-y divide-gray-300/60 sm:grid-cols-3 sm:divide-x sm:divide-y-0`}>
+                {items.map(({ icon: Icon, title, text, href }) => (
+                    <li key={title}>
+                        <Link
+                            href={href}
+                            className="group flex items-center gap-3 py-4 text-sm sm:justify-center sm:py-5"
+                        >
+                            <Icon className="size-5 shrink-0 text-brand-600" aria-hidden="true" />
+                            <span className="font-semibold text-ink">{title}</span>
+                            <span className="text-gray-500 transition-colors group-hover:text-ink">{text}</span>
+                        </Link>
+                    </li>
                 ))}
             </ul>
         </section>

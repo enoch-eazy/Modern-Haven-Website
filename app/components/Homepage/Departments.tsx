@@ -28,14 +28,14 @@ function Tile({ href, image, title, text, tag, position = "center" }: TileProps)
             />
             <div className="absolute inset-0 -z-10 bg-gradient-to-t from-brand-950/90 via-brand-950/25 to-transparent" />
             {tag && (
-                <span className="absolute left-5 top-5 rounded-full bg-volt-400 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-brand-950">{tag}</span>
+                <span className="absolute left-5 top-5 rounded-full bg-volt-400 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">{tag}</span>
             )}
             <div className="mt-auto flex w-full items-end justify-between gap-4 p-6 text-white md:p-8">
                 <div className="transition-transform duration-500 group-hover:-translate-y-1">
                     <h3 className="text-2xl font-bold md:text-3xl">{title}</h3>
                     <p className="mt-1 text-sm text-white/75 md:text-base">{text}</p>
                 </div>
-                <span className="grid size-12 shrink-0 place-items-center rounded-full bg-white text-brand-950 transition-all duration-500 group-hover:rotate-45 group-hover:bg-volt-400">
+                <span className="grid size-12 shrink-0 place-items-center rounded-full bg-white text-brand-950 transition-all duration-500 group-hover:rotate-45 group-hover:bg-volt-400 group-hover:text-white">
                     <HiArrowUpRight className="size-5" />
                 </span>
             </div>

@@ -62,15 +62,15 @@ export default function AccountMenu({ mobile = false }: { mobile?: boolean }) {
                 onClick={() => setOpen((value) => !value)}
                 aria-expanded={open}
                 aria-haspopup="menu"
-                className="flex h-10 items-center gap-2 rounded-full pl-2 pr-3 text-sm font-medium text-brand-900 hover:bg-brand-900/5"
+                className="flex h-10 items-center gap-2 rounded-full pl-2 pr-3 text-sm font-medium text-ink hover:bg-ink/5"
             >
-                <span className="grid size-7 place-items-center rounded-full bg-brand-900 text-xs font-bold uppercase text-volt-400">
+                <span className="grid size-7 place-items-center rounded-full bg-brand-900 text-xs font-bold uppercase text-volt-400 dark:bg-brand-800">
                     {firstName[0]}
                 </span>
                 <span className="hidden md:inline">Hi, {firstName}</span>
             </button>
             {open && (
-                <div role="menu" className="absolute right-0 mt-2 w-56 animate-fade-in overflow-hidden rounded-2xl border border-gray-100 bg-white py-2 shadow-xl">
+                <div role="menu" className="absolute right-0 mt-2 w-56 animate-fade-in overflow-hidden rounded-2xl border border-gray-100 bg-card py-2 shadow-xl">
                     <p className="truncate px-4 pb-2 text-xs text-gray-500">{session.user?.email}</p>
                     <Link role="menuitem" href="/orders" onClick={() => setOpen(false)} className="flex items-center gap-3 px-4 py-2.5 text-sm hover:bg-gray-50">
                         <HiOutlineClipboardDocumentList className="size-5 text-gray-500" /> My orders

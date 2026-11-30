@@ -1,28 +1,36 @@
 @import "tailwindcss";
 
+/* Dark mode is class-based (`.dark` on <html>) so the header toggle can override the OS setting. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
-  /* Brand: "tech meets fashion". Ink-indigo for structure, electric violet for action,
-     volt lime as the spark accent (badges, highlights; only ever on dark backgrounds as text). */
-  --color-brand-50: #f3f2ff;
-  --color-brand-100: #e8e6ff;
-  --color-brand-200: #d2cdff;
-  --color-brand-300: #aea4ff;
-  --color-brand-400: #8b7cff;
-  --color-brand-500: #6c4dff;
-  --color-brand-600: #5a35f0;
-  --color-brand-700: #4a27cc;
-  --color-brand-800: #241a5c;
-  --color-brand-900: #14112e;
-  --color-brand-950: #0b0a1a;
+  /* Brand: monochrome + electric blue (premium tech store meets fashion lookbook).
+     brand-800..950 are neutral blacks for structure; brand-50..700 are the blue scale for links,
+     eyebrows and tints on light backgrounds. `volt` is the electric-blue accent: filled accent
+     surfaces always take white text. The photography supplies the rest of the colour. */
+  --color-brand-50: #eef2ff;
+  --color-brand-100: #e0e7ff;
+  --color-brand-200: #c3d0ff;
+  --color-brand-300: #96adff;
+  --color-brand-400: #6584ff;
+  --color-brand-500: #3d63ff;
+  --color-brand-600: #2449f0;
+  --color-brand-700: #1a38c4;
+  --color-brand-800: #27272a;
+  --color-brand-900: #18181b;
+  --color-brand-950: #0a0a0a;
 
-  --color-volt-100: #f5ffd6;
-  --color-volt-300: #e2ff85;
-  --color-volt-400: #d4ff3f;
-  --color-volt-500: #bcea1c;
-  --color-volt-600: #93b80f;
+  --color-volt-100: #e0e7ff;
+  --color-volt-300: #5f80ff;
+  --color-volt-400: #3d63ff;
+  --color-volt-500: #2952ff;
+  --color-volt-600: #2449f0;
 
-  --color-surface: #f6f6f9;
-  --color-ink: #0f0e1a;
+  /* Semantic tokens: these flip in dark mode (see `.dark` below). Use them instead of
+     bg-white / text-brand-950 for anything that sits on the page rather than on a photo. */
+  --color-surface: #e9ecf1;
+  --color-card: #ffffff;
+  --color-ink: #0a0a0a;
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-space-grotesk), var(--font-geist-sans), ui-sans-serif, sans-serif;
@@ -74,6 +82,49 @@
   }
 }
 
+/* Dark theme: flip the semantic tokens, invert the grey scale (used for body text, borders and
+   placeholders), and swap light tints for dark ones. Photo overlays, the hero and the footer are
+   already dark and use white/brand-950 directly, so they are unaffected. */
+.dark {
+  color-scheme: dark;
+
+  --color-surface: #0d0e11;
+  --color-card: #16171b;
+  --color-ink: #f4f4f5;
+
+  --color-gray-50: #141518;
+  --color-gray-100: #1d1e23;
+  --color-gray-200: #2a2b31;
+  --color-gray-300: #3a3b42;
+  --color-gray-400: #6b6c75;
+  --color-gray-500: #8d8e97;
+  --color-gray-600: #a6a7b0;
+  --color-gray-700: #c4c5cc;
+  --color-gray-800: #dcdde2;
+  --color-gray-900: #eeeef1;
+  --color-gray-950: #f8f8fa;
+
+  /* Blue: tints become deep blue, text shades get lighter so links stay readable. */
+  --color-brand-50: #141a33;
+  --color-brand-100: #1d2650;
+  --color-brand-600: #7d97ff;
+  --color-brand-700: #94aaff;
+
+  --color-red-50: #2a1215;
+  --color-red-200: #5c1f24;
+  --color-red-600: #f87171;
+  --color-red-700: #fca5a5;
+  --color-amber-50: #2a1f0a;
+  --color-amber-200: #5a4210;
+  --color-amber-700: #fcd34d;
+  --color-amber-800: #fde68a;
+  --color-amber-900: #fef3c7;
+  --color-emerald-50: #0b2a1f;
+  --color-emerald-200: #14532d;
+  --color-emerald-700: #6ee7b7;
+  --color-emerald-900: #d1fae5;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -89,7 +140,7 @@
   }
   ::selection {
     background: var(--color-volt-400);
-    color: var(--color-brand-950);
+    color: #fff;
   }
   :focus-visible {
     outline: 2px solid var(--color-brand-500);
@@ -105,7 +156,7 @@
   width: 100%;
   border-radius: 0.75rem;
   border: 1px solid var(--color-gray-300);
-  background: white;
+  background: var(--color-card);
   padding: 0.7rem 0.9rem;
   font-size: 0.95rem;
   color: var(--color-ink);
@@ -123,9 +174,9 @@
   }
 }
 
-/* Violet-to-volt gradient text, for one or two highlighted words on dark backgrounds. */
+/* White-to-blue gradient text, for one or two highlighted words on dark backgrounds. */
 @utility text-gradient {
-  background: linear-gradient(100deg, var(--color-brand-300) 0%, var(--color-volt-400) 85%);
+  background: linear-gradient(100deg, #fff 0%, var(--color-brand-400) 85%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

@@ -92,7 +92,7 @@ export default function CheckoutPage() {
     if (items.length === 0) {
         return (
             <div className="mx-auto max-w-md px-4 py-24 text-center">
-                <h1 className="text-3xl font-bold text-brand-900">Nothing to check out</h1>
+                <h1 className="text-3xl font-bold text-ink">Nothing to check out</h1>
                 <p className="mt-3 text-gray-600">Your cart is empty.</p>
                 <Link href="/shop" className={buttonClasses({ className: "mt-8" })}>Browse products</Link>
             </div>
@@ -102,7 +102,7 @@ export default function CheckoutPage() {
     if (!session) {
         return (
             <div className="mx-auto max-w-md px-4 py-24 text-center">
-                <h1 className="text-3xl font-bold text-brand-900">Log in to check out</h1>
+                <h1 className="text-3xl font-bold text-ink">Log in to check out</h1>
                 <p className="mt-3 text-gray-600">You need an account so you can track your order. Your cart will be waiting.</p>
                 <div className="mt-8 flex justify-center gap-3">
                     <Link href="/login?callbackUrl=/checkout" className={buttonClasses()}>Log in</Link>
@@ -114,13 +114,13 @@ export default function CheckoutPage() {
 
     return (
         <div className={`${sectionPadding} py-10 pb-20`}>
-            <Link href="/cart" className="inline-flex items-center gap-2 text-sm font-semibold text-gray-600 hover:text-brand-900">
+            <Link href="/cart" className="inline-flex items-center gap-2 text-sm font-semibold text-gray-600 hover:text-ink">
                 <Icons.ArrowLeft /> Back to cart
             </Link>
-            <h1 className="mt-4 text-3xl font-bold tracking-tight text-brand-900 md:text-4xl">Checkout</h1>
+            <h1 className="mt-4 text-3xl font-bold tracking-tight text-ink md:text-4xl">Checkout</h1>
 
             <form onSubmit={placeOrder} noValidate className="mt-8 grid gap-8 lg:grid-cols-[1fr_400px]">
-                <section className="rounded-3xl bg-white p-6 ring-1 ring-gray-200 md:p-8" aria-labelledby="delivery-heading">
+                <section className="rounded-3xl bg-card p-6 ring-1 ring-gray-200 md:p-8" aria-labelledby="delivery-heading">
                     <h2 id="delivery-heading" className="text-lg font-semibold text-gray-900">Delivery details</h2>
                     <div className="mt-6 grid gap-5">
                         <div>
@@ -155,7 +155,7 @@ export default function CheckoutPage() {
                     </div>
                 </section>
 
-                <aside className="h-fit rounded-3xl bg-white p-6 ring-1 ring-gray-200 lg:sticky lg:top-32" aria-labelledby="summary-heading">
+                <aside className="h-fit rounded-3xl bg-card p-6 ring-1 ring-gray-200 lg:sticky lg:top-32" aria-labelledby="summary-heading">
                     <h2 id="summary-heading" className="text-lg font-semibold text-gray-900">Your order</h2>
                     <ul className="mt-4 divide-y divide-gray-100">
                         {items.map((item) => (
@@ -174,7 +174,7 @@ export default function CheckoutPage() {
                     <dl className="mt-4 space-y-3 border-t border-gray-200 pt-4 text-sm">
                         <div className="flex justify-between"><dt className="text-gray-600">Subtotal</dt><dd className="font-semibold">{formatPrice(subtotal)}</dd></div>
                         <div className="flex justify-between"><dt className="text-gray-600">Delivery</dt><dd className="font-semibold">{zone ? formatPrice(zone.fee) : "Select a landmark"}</dd></div>
-                        <div className="flex justify-between border-t border-gray-200 pt-3 text-base"><dt className="font-semibold">Total</dt><dd className="font-bold text-brand-900">{formatPrice(total)}</dd></div>
+                        <div className="flex justify-between border-t border-gray-200 pt-3 text-base"><dt className="font-semibold">Total</dt><dd className="font-bold text-ink">{formatPrice(total)}</dd></div>
                     </dl>
                     <button type="submit" disabled={submitting || !zones?.length} className={buttonClasses({ size: "lg", className: "mt-6 w-full" })}>
                         {submitting ? "Placing order…" : "Place order"}

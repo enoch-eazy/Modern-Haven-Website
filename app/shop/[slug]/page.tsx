@@ -106,7 +106,7 @@ export default async function ProductPage({ params }: Params) {
                         <AddToCartButton product={product} withQuantity />
                     </div>
 
-                    <ul className="mt-8 divide-y divide-gray-200 rounded-2xl bg-white text-sm ring-1 ring-gray-200">
+                    <ul className="mt-8 divide-y divide-gray-200 rounded-2xl bg-card text-sm ring-1 ring-gray-200">
                         <li className="flex gap-3 p-4">
                             <HiOutlineTruck className="size-5 shrink-0 text-brand-600" />
                             <span><strong className="font-semibold text-gray-900">Delivery in Lagos.</strong> Pick your closest landmark at checkout to see the fee before you order.</span>
@@ -125,7 +125,7 @@ export default async function ProductPage({ params }: Params) {
 
             {related.length > 0 && (
                 <section className={`${sectionPadding} mt-20`} aria-labelledby="related-heading">
-                    <h2 id="related-heading" className="text-2xl font-bold tracking-tight text-brand-900">You might also like</h2>
+                    <h2 id="related-heading" className="text-2xl font-bold tracking-tight text-ink">You might also like</h2>
                     <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
                         {related.map((item) => (
                             <ProductCard key={item.id} product={item} />

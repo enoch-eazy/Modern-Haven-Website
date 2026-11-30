@@ -11,7 +11,7 @@ export default function ProductCard({ product, priority = false }: { product: Pr
     const label = product.audience === "unisex" ? CATEGORY_LABELS[product.category] : `${CATEGORY_LABELS[product.category]} · ${AUDIENCE_LABELS[product.audience]}`;
 
     return (
-        <article className="group flex flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-gray-200/70 transition-shadow hover:shadow-lg">
+        <article className="group flex flex-col overflow-hidden rounded-2xl bg-card ring-1 ring-gray-200/70 transition-shadow hover:shadow-lg">
             <Link href={`/shop/${product.slug}`} className="relative block aspect-[4/5] overflow-hidden bg-gray-100">
                 <ProductImage
                     src={productImage(product.images)}
@@ -21,8 +21,8 @@ export default function ProductCard({ product, priority = false }: { product: Pr
                     className="transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute left-3 top-3 flex flex-col items-start gap-1.5">
-                    {onSale && <span className="rounded-full bg-volt-400 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-brand-950">Sale</span>}
-                    {product.stock <= 0 && <span className="rounded-full bg-gray-900/80 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-white">Sold out</span>}
+                    {onSale && <span className="rounded-full bg-volt-400 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-white">Sale</span>}
+                    {product.stock <= 0 && <span className="rounded-full bg-black/75 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-white">Sold out</span>}
                     {lowStock && <span className="rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-red-700">Only {product.stock} left</span>}
                 </div>
             </Link>
@@ -46,7 +46,7 @@ export default function ProductCard({ product, priority = false }: { product: Pr
 
 export function ProductCardSkeleton() {
     return (
-        <div className="overflow-hidden rounded-2xl bg-white ring-1 ring-gray-200/70" aria-hidden="true">
+        <div className="overflow-hidden rounded-2xl bg-card ring-1 ring-gray-200/70" aria-hidden="true">
             <div className="aspect-[4/5] animate-pulse bg-gray-200" />
             <div className="space-y-3 p-4">
                 <div className="h-3 w-1/3 animate-pulse rounded bg-gray-200" />

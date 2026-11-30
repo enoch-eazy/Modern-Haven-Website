@@ -16,10 +16,10 @@ interface ButtonProps {
 }
 
 const variants: Record<Variant, string> = {
-    primary: "bg-brand-950 text-white shadow-sm hover:bg-brand-600 hover:shadow-lg hover:shadow-brand-600/25",
-    accent: "bg-volt-400 text-brand-950 shadow-[0_0_0_0] shadow-volt-400/0 hover:bg-volt-300 hover:shadow-[0_8px_30px_-6px] hover:shadow-volt-400/60",
-    outline: "border border-brand-950/15 text-brand-950 hover:border-brand-950 hover:bg-brand-950 hover:text-white",
-    ghost: "text-brand-950 hover:bg-brand-950/5",
+    primary: "bg-ink text-surface shadow-sm hover:bg-volt-500 hover:text-white hover:shadow-lg hover:shadow-volt-500/25",
+    accent: "bg-volt-400 text-white shadow-[0_0_0_0] shadow-volt-400/0 hover:bg-volt-500 hover:shadow-[0_8px_30px_-6px] hover:shadow-volt-400/60",
+    outline: "border border-ink/15 text-ink hover:border-ink hover:bg-ink hover:text-surface",
+    ghost: "text-ink hover:bg-ink/5",
     light: "bg-white text-brand-950 hover:bg-brand-50",
 };
 

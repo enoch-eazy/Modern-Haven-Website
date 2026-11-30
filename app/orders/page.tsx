@@ -65,7 +65,7 @@ function OrdersList() {
             {error && <p className="mt-8 rounded-2xl bg-amber-50 p-4 text-amber-900">{error}</p>}
             {!orders && !error && <div className="mt-8 h-40 animate-pulse rounded-3xl bg-gray-200" />}
             {orders?.length === 0 && (
-                <div className="mt-8 rounded-3xl bg-white p-12 text-center ring-1 ring-gray-200">
+                <div className="mt-8 rounded-3xl bg-card p-12 text-center ring-1 ring-gray-200">
                     <p className="text-lg font-semibold">No orders yet</p>
                     <p className="mt-1 text-gray-600">When you place an order it will show up here.</p>
                     <Link href="/shop" className={buttonClasses({ className: "mt-6" })}>Start shopping</Link>
@@ -73,11 +73,11 @@ function OrdersList() {
             )}
             <ul className="mt-8 space-y-6">
                 {orders?.map((order) => (
-                    <li key={order.id} className={`rounded-3xl bg-white p-6 ring-1 ${order.id === placedId ? "ring-2 ring-emerald-400" : "ring-gray-200"}`}>
+                    <li key={order.id} className={`rounded-3xl bg-card p-6 ring-1 ${order.id === placedId ? "ring-2 ring-emerald-400" : "ring-gray-200"}`}>
                         <div className="flex flex-wrap items-start justify-between gap-3">
                             <div>
                                 <p className="text-sm text-gray-500">Order #{order.id.slice(-8).toUpperCase()} · {formatDate(order.createdAt)}</p>
-                                <p className="mt-1 text-lg font-bold text-brand-900">{formatPrice(order.total)}</p>
+                                <p className="mt-1 text-lg font-bold text-ink">{formatPrice(order.total)}</p>
                             </div>
                             <span className={`rounded-full px-3 py-1 text-xs font-semibold capitalize ring-1 ${STATUS_STYLES[order.status]}`}>{order.status}</span>
                         </div>
@@ -111,7 +111,7 @@ function OrdersList() {
 export default function OrdersPage() {
     return (
         <div className="mx-auto w-full max-w-4xl px-4 py-10 pb-20 sm:px-6 lg:px-8">
-            <h1 className="text-3xl font-bold tracking-tight text-brand-900 md:text-4xl">My orders</h1>
+            <h1 className="text-3xl font-bold tracking-tight text-ink md:text-4xl">My orders</h1>
             <Suspense>
                 <OrdersList />
             </Suspense>

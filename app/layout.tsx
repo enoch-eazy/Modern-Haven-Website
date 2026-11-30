@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import Layout from "./components/Layout";
 import Providers from "./Providers";
+import { themeInitScript } from "./components/shared/ThemeToggle";
 
 const geistSans = Geist({
     variable: "--font-geist-sans",
@@ -30,12 +31,18 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-    themeColor: "#14112e",
+    themeColor: [
+        { media: "(prefers-color-scheme: light)", color: "#e9ecf1" },
+        { media: "(prefers-color-scheme: dark)", color: "#0d0e11" },
+    ],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
     return (
         <html lang="en" suppressHydrationWarning>
+            <head>
+                <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+            </head>
             <body suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} ${spaceGrotesk.variable} font-sans antialiased`}>
                 <Providers>
                     <Layout>{children}</Layout>

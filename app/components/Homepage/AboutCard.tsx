@@ -12,10 +12,10 @@ export default function AboutCard({ sectionTitle: title, image, paragraph1, para
                     <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] md:aspect-[5/6]">
                         <Image src={image} alt="" fill sizes="(min-width: 768px) 50vw, 100vw" placeholder="blur" className="object-cover object-top" />
                     </div>
-                    <div className="absolute -bottom-5 left-5 flex animate-float items-center gap-3 rounded-2xl bg-white/90 py-3 pl-3 pr-5 shadow-xl ring-1 ring-black/5 backdrop-blur md:-left-6">
+                    <div className="absolute -bottom-5 left-5 flex animate-float items-center gap-3 rounded-2xl bg-card/90 py-3 pl-3 pr-5 shadow-xl ring-1 ring-black/5 backdrop-blur md:-left-6">
                         <LogoMark className="size-10" />
                         <div>
-                            <p className="text-sm font-bold text-brand-950">Modern Haven</p>
+                            <p className="text-sm font-bold text-ink">Modern Haven</p>
                             <p className="text-xs text-gray-500">Gadgets · Fashion · Family</p>
                         </div>
                     </div>

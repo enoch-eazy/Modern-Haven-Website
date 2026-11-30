@@ -79,9 +79,9 @@ export default function Contact() {
                         href={href}
                         target={href.startsWith("http") ? "_blank" : undefined}
                         rel="noopener noreferrer"
-                        className="flex items-center gap-4 rounded-3xl bg-white p-6 shadow-lg ring-1 ring-gray-200 transition-shadow hover:shadow-xl"
+                        className="flex items-center gap-4 rounded-3xl bg-card p-6 shadow-lg ring-1 ring-gray-200 transition-shadow hover:shadow-xl"
                     >
-                        <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-brand-900 text-volt-400">
+                        <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-brand-900 text-volt-400 dark:bg-brand-800">
                             <Icon className="size-6" />
                         </span>
                         <span>
@@ -94,12 +94,12 @@ export default function Contact() {
 
             <section className={`${sectionPadding} grid gap-12 py-16 md:py-24 lg:grid-cols-[1fr_1.4fr]`}>
                 <div>
-                    <h2 className="text-3xl font-bold tracking-tight text-brand-900">Get in touch</h2>
+                    <h2 className="text-3xl font-bold tracking-tight text-ink">Get in touch</h2>
                     <p className="mt-3 text-gray-600">Drop us a message and let&apos;s talk. Product questions, order help, partnerships: we read everything.</p>
                     <ul className="mt-8 flex gap-3">
                         {Socials.map((social) => (
                             <li key={social.name}>
-                                <Link href={social.href} target="_blank" rel="noopener noreferrer" aria-label={social.name} className="grid size-11 place-items-center rounded-full bg-brand-900 text-volt-400 transition-colors hover:bg-brand-700">
+                                <Link href={social.href} target="_blank" rel="noopener noreferrer" aria-label={social.name} className="grid size-11 place-items-center rounded-full bg-brand-900 text-volt-400 transition-colors hover:bg-volt-400 hover:text-white dark:bg-brand-800">
                                     {social.icons}
                                 </Link>
                             </li>
@@ -107,7 +107,7 @@ export default function Contact() {
                     </ul>
                 </div>
 
-                <form onSubmit={submit} noValidate className="grid gap-5 rounded-3xl bg-white p-6 ring-1 ring-gray-200 md:p-8">
+                <form onSubmit={submit} noValidate className="grid gap-5 rounded-3xl bg-card p-6 ring-1 ring-gray-200 md:p-8">
                     <div className="grid gap-5 sm:grid-cols-2">
                         {input("fullName", "Your name", { autoComplete: "name" })}
                         {input("email", "Email", { type: "email", autoComplete: "email" })}

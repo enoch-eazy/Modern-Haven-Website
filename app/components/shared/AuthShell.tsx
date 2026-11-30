@@ -28,7 +28,7 @@ export default function AuthShell({ title, subtitle, children }: { title: string
             <div className="relative flex items-center justify-center overflow-hidden px-4 py-12 sm:px-8">
                 <div className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-brand-300/30 blur-3xl" aria-hidden="true" />
                 <div className="relative w-full max-w-md animate-rise">
-                    <h1 className="text-3xl font-bold tracking-tight text-brand-950 sm:text-4xl">{title}</h1>
+                    <h1 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">{title}</h1>
                     <p className="mt-2 text-gray-600">{subtitle}</p>
                     <div className="mt-8">{children}</div>
                 </div>

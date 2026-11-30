@@ -36,7 +36,7 @@ export default function NewArrivals() {
                                 <div className="mt-auto p-6 md:p-8">
                                     <h3 className="text-2xl font-bold md:text-3xl">{item.name}</h3>
                                     <p className="mt-1 text-sm text-white/70">{item.description}</p>
-                                    <span className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-brand-950 transition-all duration-300 group-hover:gap-3 group-hover:bg-volt-400">
+                                    <span className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-brand-950 transition-all duration-300 group-hover:gap-3 group-hover:bg-volt-400 group-hover:text-white">
                                         {item.button} <HiArrowRight />
                                     </span>
                                 </div>

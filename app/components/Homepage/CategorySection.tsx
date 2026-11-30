@@ -31,7 +31,7 @@ const CategorySection: React.FC<CategoryProps> = ({ sectionTitle: title, categor
                             <div className="absolute inset-0 -z-10 bg-gradient-to-t from-brand-950/85 via-brand-950/10 to-transparent" />
                             <div className="mt-auto flex w-full items-center justify-between gap-2 p-4 text-white md:p-6">
                                 <p className="font-display text-base font-bold md:text-xl">{item.Item}</p>
-                                <span className="grid size-9 shrink-0 -translate-x-2 place-items-center rounded-full bg-volt-400 text-brand-950 opacity-0 transition-all duration-500 group-hover:translate-x-0 group-hover:opacity-100 md:size-10">
+                                <span className="grid size-9 shrink-0 -translate-x-2 place-items-center rounded-full bg-volt-400 text-white opacity-0 transition-all duration-500 group-hover:translate-x-0 group-hover:opacity-100 md:size-10">
                                     <HiArrowRight className="size-4" />
                                 </span>
                             </div>

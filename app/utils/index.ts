@@ -7,10 +7,6 @@ import { ApplicationRoutes } from "../components/constant/applicationRoutes"
 /** Main navigation, shown in the header. */
 export const MainNav = [
     { name: "Shop all", link: ApplicationRoutes.Shop },
-    { name: "Gadgets", link: ApplicationRoutes.Gadgets },
-    { name: "Men", link: ApplicationRoutes.Men },
-    { name: "Women", link: ApplicationRoutes.Women },
-    { name: "Kids & Teens", link: ApplicationRoutes.Kids },
     { name: "About", link: ApplicationRoutes.About },
     { name: "Contact", link: ApplicationRoutes.Contact },
 ]

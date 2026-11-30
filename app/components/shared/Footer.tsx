@@ -1,17 +1,20 @@
 import Link from "next/link";
 import Logo from "@/app/ui/Logo";
-import { buttonClasses } from "@/app/ui/button";
 import { sectionPadding } from "@/app/styles/styles";
 import { Contact, FooterHelpLinks, FooterShopLinks, Socials } from "@/app/utils";
+
+function ColumnTitle({ children }: { children: React.ReactNode }) {
+    return <h2 className="font-mono text-[0.7rem] font-medium uppercase tracking-[0.2em] text-white/45">{children}</h2>;
+}
 
 function LinkColumn({ title, links }: { title: string; links: { name: string; link: string }[] }) {
     return (
         <div>
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-volt-400">{title}</h2>
-            <ul className="mt-4 space-y-3 text-sm">
+            <ColumnTitle>{title}</ColumnTitle>
+            <ul className="mt-5 space-y-3 text-[0.95rem]">
                 {links.map((item) => (
                     <li key={item.link}>
-                        <Link href={item.link} className="text-white/75 transition-colors hover:text-white">
+                        <Link href={item.link} className="text-white/80 transition-colors hover:text-volt-400">
                             {item.name}
                         </Link>
                     </li>
@@ -23,35 +26,17 @@ function LinkColumn({ title, links }: { title: string; links: { name: string; li
 
 export default function Footer() {
     return (
-        <footer className="relative isolate overflow-hidden bg-brand-950 text-white">
-            <div className="absolute inset-0 -z-10 bg-tech-grid opacity-50 [mask-image:linear-gradient(to_bottom,black,transparent)]" aria-hidden="true" />
-            <div className="pointer-events-none absolute -right-40 -top-40 -z-10 size-[30rem] rounded-full bg-brand-600/25 blur-3xl" aria-hidden="true" />
-
-            <div className={`${sectionPadding} pt-14`}>
-                <div className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-white/5 p-6 ring-1 ring-white/10 backdrop-blur md:flex-row md:items-center md:p-8">
-                    <div>
-                        <p className="font-display text-2xl font-bold md:text-3xl">
-                            Join the <span className="text-gradient">Haven</span>.
-                        </p>
-                        <p className="mt-1 text-sm text-white/65">Create an account to check out faster and track every order.</p>
-                    </div>
-                    <div className="flex flex-wrap gap-3">
-                        <Link href="/signup" className={buttonClasses({ variant: "accent" })}>Create account</Link>
-                        <Link href="/shop" className={buttonClasses({ variant: "light", className: "bg-white/10 text-white ring-1 ring-white/20 hover:bg-white/20" })}>Start shopping</Link>
-                    </div>
-                </div>
-            </div>
-
-            <div className={`${sectionPadding} grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]`}>
-                <div className="sm:col-span-2 lg:col-span-1">
+        <footer className="overflow-hidden bg-brand-950 text-white">
+            <div className={`${sectionPadding} grid gap-12 pt-20 pb-14 md:grid-cols-12 md:gap-8`}>
+                <div className="md:col-span-5 lg:col-span-4">
                     <Link href="/" aria-label="Modern Haven home" className="inline-block">
                         <Logo tone="light" />
                     </Link>
-                    <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/70">
-                        Gadgets and clothing for the whole family, from consoles and watches to everyday fashion for men,
-                        women, and kids. All in one cart.
+                    <p className="mt-6 max-w-xs text-[0.95rem] leading-relaxed text-white/60">
+                        Gadgets and clothing for the whole family. Consoles and watches next to everyday fashion for men,
+                        women, and kids, all in one cart.
                     </p>
-                    <ul className="mt-6 flex gap-3">
+                    <ul className="mt-8 flex gap-2">
                         {Socials.map((social) => (
                             <li key={social.name}>
                                 <Link
@@ -59,7 +44,7 @@ export default function Footer() {
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     aria-label={social.name}
-                                    className="grid size-10 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-volt-400 hover:text-brand-950"
+                                    className="grid size-10 place-items-center rounded-full border border-white/15 text-white/80 transition-colors hover:border-volt-400 hover:bg-volt-400 hover:text-white"
                                 >
                                     {social.icons}
                                 </Link>
@@ -68,32 +53,44 @@ export default function Footer() {
                     </ul>
                 </div>
 
-                <LinkColumn title="Shop" links={FooterShopLinks} />
-                <LinkColumn title="Help" links={FooterHelpLinks} />
-
-                <div>
-                    <h2 className="text-sm font-semibold uppercase tracking-wider text-volt-400">Get in touch</h2>
-                    <ul className="mt-4 space-y-3 text-sm">
-                        {Contact.map((item) => (
-                            <li key={item.href}>
-                                <Link
-                                    href={item.href}
-                                    target={item.href.startsWith("http") ? "_blank" : undefined}
-                                    rel="noopener noreferrer"
-                                    className="flex items-start gap-3 text-white/75 transition-colors hover:text-white"
-                                >
-                                    <span className="mt-0.5 shrink-0">{item.icons}</span>
-                                    {item.name}
-                                </Link>
-                            </li>
-                        ))}
-                    </ul>
+                <div className="grid grid-cols-2 gap-10 sm:grid-cols-[1fr_1fr_1.6fr] md:col-span-7 lg:col-span-7 lg:col-start-6">
+                    <LinkColumn title="Shop" links={FooterShopLinks} />
+                    <LinkColumn title="Help" links={FooterHelpLinks} />
+                    <div className="col-span-2 sm:col-span-1">
+                        <ColumnTitle>Get in touch</ColumnTitle>
+                        <ul className="mt-5 space-y-4 text-[0.95rem]">
+                            {Contact.map((item) => (
+                                <li key={item.href}>
+                                    <Link
+                                        href={item.href}
+                                        target={item.href.startsWith("http") ? "_blank" : undefined}
+                                        rel="noopener noreferrer"
+                                        className="flex items-start gap-3 text-white/80 transition-colors hover:text-volt-400"
+                                    >
+                                        <span className="mt-0.5 shrink-0 text-white/45">{item.icons}</span>
+                                        <span className="min-w-0">{item.name}</span>
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
                 </div>
             </div>
-            <div className="border-t border-white/10">
-                <p className={`${sectionPadding} py-6 text-center text-xs text-white/50`}>
-                    &copy; {new Date().getFullYear()} Modern Haven. Made in Lagos.
+
+            {/* Oversized wordmark: the footer's visual anchor. Decorative, so hidden from screen readers. */}
+            <div className={sectionPadding} aria-hidden="true">
+                <p className="select-none whitespace-nowrap font-display text-[14.5vw] leading-[0.8] font-bold tracking-[-0.05em] text-white/[0.07] xl:text-[12rem]">
+                    Modern<span className="text-volt-400">Haven</span>
                 </p>
+            </div>
+
+            <div className="border-t border-white/10">
+                <div className={`${sectionPadding} flex flex-col gap-3 py-6 text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between`}>
+                    <p>&copy; {new Date().getFullYear()} Modern Haven. Made in Lagos.</p>
+                    <a href="#" className="inline-flex items-center gap-1.5 transition-colors hover:text-white">
+                        Back to top <span aria-hidden="true">&uarr;</span>
+                    </a>
+                </div>
             </div>
         </footer>
     );

@@ -29,7 +29,7 @@ export default function SortSelect({ value }: { value: string }) {
             <select
                 value={value}
                 onChange={(event) => onChange(event.target.value)}
-                className="h-10 rounded-full border border-gray-300 bg-white px-4 text-sm font-medium text-gray-800 focus:border-brand-600 focus:outline-none"
+                className="h-10 rounded-full border border-gray-300 bg-card px-4 text-sm font-medium text-gray-800 focus:border-brand-600 focus:outline-none"
             >
                 {OPTIONS.map((option) => (
                     <option key={option.value} value={option.value}>

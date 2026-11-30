@@ -30,14 +30,14 @@ export default function FeaturedProducts() {
     if (failed || products?.length === 0) return null;
 
     return (
-        <section className="bg-white py-16 md:py-24" aria-labelledby="featured-heading">
+        <section className="bg-card py-16 md:py-24" aria-labelledby="featured-heading">
             <div className={sectionPadding}>
                 <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
                     <div>
                         <p className={sectionEyebrow}>Handpicked</p>
                         <h2 id="featured-heading" className={`${sectionTitle} mt-2`}>Featured right now</h2>
                     </div>
-                    <Link href="/shop" className="inline-flex items-center gap-2 text-sm font-semibold text-brand-700 hover:text-brand-900">
+                    <Link href="/shop" className="inline-flex items-center gap-2 text-sm font-semibold text-brand-700 hover:text-ink">
                         View all products <HiArrowRight />
                     </Link>
                 </div>

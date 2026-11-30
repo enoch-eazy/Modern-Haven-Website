@@ -15,7 +15,7 @@ const items = [
 export default function HomeNavbar() {
     const pathname = usePathname();
     return (
-        <nav aria-label="Departments" className="border-b border-gray-200 bg-white">
+        <nav aria-label="Departments" className="border-b border-gray-200 bg-card">
             <ul className={`${sectionPadding} flex gap-2 overflow-x-auto py-3 no-scrollbar`}>
                 {items.map((item) => {
                     const active = pathname === item.link;
@@ -24,7 +24,7 @@ export default function HomeNavbar() {
                             <Link
                                 href={item.link}
                                 aria-current={active ? "page" : undefined}
-                                className={`block rounded-full px-5 py-2 text-sm font-semibold transition-colors ${active ? "bg-brand-900 text-white" : "text-gray-600 hover:bg-brand-50 hover:text-brand-900"}`}
+                                className={`block rounded-full px-5 py-2 text-sm font-semibold transition-colors ${active ? "bg-ink text-surface" : "text-gray-600 hover:bg-brand-50 hover:text-ink"}`}
                             >
                                 {item.name}
                             </Link>

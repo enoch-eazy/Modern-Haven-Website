@@ -68,7 +68,7 @@ export default function Contact() {
 
     return (
         <>
-            <PageHero image={images.Contact_Img} eyebrow="Contact" title="We're here for you">
+            <PageHero image={images.storeOpenSign} eyebrow="Contact" title="We're here for you">
                 Questions about a product, an order, or delivery to your area? Send us a message and we&apos;ll get back to you.
             </PageHero>
 
@@ -81,7 +81,7 @@ export default function Contact() {
                         rel="noopener noreferrer"
                         className="flex items-center gap-4 rounded-3xl bg-white p-6 shadow-lg ring-1 ring-gray-200 transition-shadow hover:shadow-xl"
                     >
-                        <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-brand-900 text-gold-400">
+                        <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-brand-900 text-volt-400">
                             <Icon className="size-6" />
                         </span>
                         <span>
@@ -99,7 +99,7 @@ export default function Contact() {
                     <ul className="mt-8 flex gap-3">
                         {Socials.map((social) => (
                             <li key={social.name}>
-                                <Link href={social.href} target="_blank" rel="noopener noreferrer" aria-label={social.name} className="grid size-11 place-items-center rounded-full bg-brand-900 text-gold-400 transition-colors hover:bg-brand-700">
+                                <Link href={social.href} target="_blank" rel="noopener noreferrer" aria-label={social.name} className="grid size-11 place-items-center rounded-full bg-brand-900 text-volt-400 transition-colors hover:bg-brand-700">
                                     {social.icons}
                                 </Link>
                             </li>

@@ -1,4 +1,5 @@
 import HeroSection from "./HeroSection";
+import Marquee from "./Marquee";
 import ValueProps from "./ValueProps";
 import Departments from "./Departments";
 import FeaturedProducts from "./FeaturedProducts";
@@ -11,12 +12,13 @@ export default function HomePage() {
     return (
         <>
             <HeroSection />
+            <Marquee />
             <ValueProps />
             <Departments />
             <FeaturedProducts />
             <NewArrivals />
-            <AboutSection />
             <Category />
+            <AboutSection />
             <HeroBanner />
         </>
     );

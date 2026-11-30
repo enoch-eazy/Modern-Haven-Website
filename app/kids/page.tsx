@@ -26,7 +26,7 @@ export default function Kids() {
             <CategorySection sectionTitle="Shop kids' & teens' categories" categoryItem={CategoryItemKids} />
             <AboutCard
                 sectionTitle="Kids' & teens' fashion and gadgets"
-                image={images.aboutKid_Img}
+                image={images.kidsBackpack}
                 paragraph1="Style starts young. Our kids and teens collection helps the next generation express themselves with confidence and comfort, from playful prints to trendy streetwear, with outfits that blend style, durability, and fun."
                 paragraph2="And because growing up is also about play, we stock the consoles, controllers, and toys they'll love. School days, weekends, and game nights: we've got them covered."
                 order="right"

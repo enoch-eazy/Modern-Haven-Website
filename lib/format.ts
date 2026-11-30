@@ -31,7 +31,7 @@ export const STATUS_STYLES: Record<OrderStatus, string> = {
     cancelled: "bg-gray-100 text-gray-600 ring-gray-200",
 };
 
-export const PLACEHOLDER_IMAGE = "/images/shop_Img.jpg";
+export const PLACEHOLDER_IMAGE = "/images/photos/store-rack.jpg";
 
 export const productImage = (images?: string[]) => images?.[0] || PLACEHOLDER_IMAGE;
 

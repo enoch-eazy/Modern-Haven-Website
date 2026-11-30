@@ -27,13 +27,13 @@ export default function AboutOverview() {
 
             <div className="grid grid-cols-2 gap-4">
                 <div className="relative row-span-2 aspect-[3/5] overflow-hidden rounded-3xl">
-                    <Image src={images.aboutUS_Img1} alt="" fill sizes="(min-width: 768px) 25vw, 50vw" placeholder="blur" className="object-cover object-top" />
+                    <Image src={images.storeBrowsing} alt="" fill sizes="(min-width: 768px) 25vw, 50vw" placeholder="blur" className="object-cover object-top" />
                 </div>
                 <div className="relative aspect-square overflow-hidden rounded-3xl">
-                    <Image src={images.aboutUs_Img2} alt="" fill sizes="(min-width: 768px) 25vw, 50vw" placeholder="blur" className="object-cover" />
+                    <Image src={images.gadgetsFlatlay} alt="" fill sizes="(min-width: 768px) 25vw, 50vw" placeholder="blur" className="object-cover" />
                 </div>
                 <div className="relative aspect-square overflow-hidden rounded-3xl">
-                    <Image src={images.aboutUs_Img3} alt="" fill sizes="(min-width: 768px) 25vw, 50vw" placeholder="blur" className="object-cover object-top" />
+                    <Image src={images.storeCheckout} alt="" fill sizes="(min-width: 768px) 25vw, 50vw" placeholder="blur" className="object-cover object-top" />
                 </div>
             </div>
         </section>

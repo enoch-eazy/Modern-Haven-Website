@@ -1,4 +1,5 @@
 import { HiOutlineChatBubbleLeftRight, HiOutlineClipboardDocumentCheck, HiOutlineDevicePhoneMobile, HiOutlineTruck } from "react-icons/hi2";
+import Reveal from "@/app/ui/Reveal";
 import { sectionPadding } from "@/app/styles/styles";
 
 const items = [
@@ -10,18 +11,18 @@ const items = [
 
 export default function ValueProps() {
     return (
-        <section aria-label="Why shop with us" className="border-b border-gray-200 bg-white">
-            <ul className={`${sectionPadding} grid grid-cols-2 gap-6 py-8 lg:grid-cols-4`}>
-                {items.map(({ icon: Icon, title, text }) => (
-                    <li key={title} className="flex items-start gap-3">
-                        <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-brand-50 text-brand-700">
+        <section aria-label="Why shop with us" className="bg-white">
+            <ul className={`${sectionPadding} grid grid-cols-2 gap-x-6 gap-y-8 py-10 lg:grid-cols-4`}>
+                {items.map(({ icon: Icon, title, text }, i) => (
+                    <Reveal as="li" key={title} delay={i * 80} className="group flex items-start gap-3.5">
+                        <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-brand-50 text-brand-600 ring-1 ring-brand-100 transition-all duration-300 group-hover:-rotate-6 group-hover:bg-brand-950 group-hover:text-volt-400">
                             <Icon className="size-6" />
                         </span>
                         <div>
-                            <p className="font-semibold text-gray-900">{title}</p>
+                            <p className="font-semibold text-brand-950">{title}</p>
                             <p className="text-sm text-gray-600">{text}</p>
                         </div>
-                    </li>
+                    </Reveal>
                 ))}
             </ul>
         </section>

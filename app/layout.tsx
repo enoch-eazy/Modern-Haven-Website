@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import Layout from "./components/Layout";
 import Providers from "./Providers";
@@ -14,6 +14,12 @@ const geistMono = Geist_Mono({
     subsets: ["latin"],
 });
 
+const spaceGrotesk = Space_Grotesk({
+    variable: "--font-space-grotesk",
+    subsets: ["latin"],
+    weight: ["500", "600", "700"],
+});
+
 export const metadata: Metadata = {
     title: {
         default: "Modern Haven | Gadgets & Fashion for the Modern Family",
@@ -24,13 +30,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-    themeColor: "#0f2b22",
+    themeColor: "#14112e",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
     return (
         <html lang="en" suppressHydrationWarning>
-            <body suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased`}>
+            <body suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} ${spaceGrotesk.variable} font-sans antialiased`}>
                 <Providers>
                     <Layout>{children}</Layout>
                 </Providers>

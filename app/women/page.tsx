@@ -26,7 +26,7 @@ export default function Women() {
             <CategorySection sectionTitle="Shop women's categories" categoryItem={CategoryItemWomen} />
             <AboutCard
                 sectionTitle="Women's fashion at Modern Haven"
-                image={images.WomenFashion}
+                image={images.womenStreet}
                 paragraph1="Women's fashion at Modern Haven is more than clothing. It's a statement of strength, elegance, and individuality. We pick timeless pieces and contemporary styles that work for workdays, weekends, and everything in between."
                 paragraph2="From flowing dresses and sharp blazers to everyday essentials and standout accessories, we blend comfort with sophistication. Redefining your style or elevating your wardrobe, we've got fashion that speaks your language."
                 order="right"

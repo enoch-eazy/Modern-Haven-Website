@@ -41,7 +41,7 @@ export default function CoreValues() {
                 <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
                     {values.map(({ name, description, Icon }) => (
                         <li key={name} className="rounded-3xl bg-surface p-6 ring-1 ring-gray-200 transition-shadow hover:shadow-lg">
-                            <span className="grid size-12 place-items-center rounded-2xl bg-brand-900 text-gold-400">
+                            <span className="grid size-12 place-items-center rounded-2xl bg-brand-900 text-volt-400">
                                 <Icon className="size-6" />
                             </span>
                             <h3 className="mt-5 text-lg font-semibold text-gray-900">{name}</h3>

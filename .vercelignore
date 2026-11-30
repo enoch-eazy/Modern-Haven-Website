@@ -1,3 +1,4 @@
 # The Express API is deployed on its own (see api/README.md).
 # Without this, Vercel treats a root-level api/ folder as serverless functions.
-api
+# The leading slash matters: a bare `api` would also strip app/api (NextAuth) from the deploy.
+/api

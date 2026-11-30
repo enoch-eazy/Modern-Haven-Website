@@ -29,9 +29,14 @@ export default function AccountMenu({ mobile = false }: { mobile?: boolean }) {
                 <Link href="/signup" className={buttonClasses()}>Sign up</Link>
             </div>
         ) : (
-            <Link href="/login" className={buttonClasses({ size: "sm", className: "ml-1" })}>
-                Log in
-            </Link>
+            <div className="ml-1 flex items-center gap-1.5">
+                <Link href="/login" className={buttonClasses({ variant: "ghost", size: "sm", className: "max-md:hidden" })}>
+                    Log in
+                </Link>
+                <Link href="/signup" className={buttonClasses({ size: "sm", className: "!h-8 !px-3.5 sm:!h-9 sm:!px-4" })}>
+                    Sign up
+                </Link>
+            </div>
         );
     }
 
@@ -59,7 +64,7 @@ export default function AccountMenu({ mobile = false }: { mobile?: boolean }) {
                 aria-haspopup="menu"
                 className="flex h-10 items-center gap-2 rounded-full pl-2 pr-3 text-sm font-medium text-brand-900 hover:bg-brand-900/5"
             >
-                <span className="grid size-7 place-items-center rounded-full bg-brand-900 text-xs font-bold uppercase text-gold-400">
+                <span className="grid size-7 place-items-center rounded-full bg-brand-900 text-xs font-bold uppercase text-volt-400">
                     {firstName[0]}
                 </span>
                 <span className="hidden md:inline">Hi, {firstName}</span>

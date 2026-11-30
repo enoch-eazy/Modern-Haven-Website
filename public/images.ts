@@ -1,145 +1,111 @@
-import logo from "./images/Logo.png";
-import heroImage from "./images/heroSectionImage.jpg";
-import Accessory from "./images/accesory.jpg";
-import Games from "./images/games&toys.jpg";
-import Sports from "./images/sports&fitness.jpg";
-import MenFashion from "./images/menFashion.jpg";
-import AboutModern_Img from "./images/aboutModern_Img.jpg";
-import NewArrivals_Img from "./images/newArrivals_Img.jpg";
-import BestSellers_Img from "./images/bestSellers_Img.jpg";
-import Trending_Img from "./images/trending_Img.jpg";
+// Photography from Unsplash (https://unsplash.com/license: free for commercial use, no attribution required).
+// Heroes are 2000px wide, cards 1000px; next/image serves resized versions.
 
-// Men Section
-import hero from "./images/hero.jpg";
-import hero2 from "./images/hero2.jpg";
-import hero3 from "./images/hero3.jpg";
-import hero4 from "./images/hero4.jpg";
-import hero5 from "./images/hero5.jpg";
-import hero6 from "./images/hero6.jpg";
-import hero7 from "./images/hero7.jpg"
-import categoryImagesPerfume from "./images/categoryMenPerfume.jpg";
-import categoryImagesshoes from "./images/categoryMenShoe.jpg";
-import categoryImagessweaters from "./images/categoryMenSweater.jpg";
-import categoryImagesjerseys from "./images/categoryMenJersey.jpg";
-import categoryMenWatch from "./images/categoryMenWatch.jpg";
-import categoryImagesshirts from "./images/categoryMenShirt.jpg";
-import aboutImage from "./images/aboutMen_Img.jpg";
-import man from "./images/man.svg";
+// Home
+import homeStreetStyle from "./images/photos/home-street-style.jpg";
+import homeFashionTeal from "./images/photos/home-fashion-teal.jpg";
+import homeNeonController from "./images/photos/home-neon-controller.jpg";
+import homeShopping from "./images/photos/home-shopping.jpg";
 
+// Men
+import menSuit from "./images/photos/men-suit.jpg";
+import menCasualWall from "./images/photos/men-casual-wall.jpg";
+import menJacketWatch from "./images/photos/men-jacket-watch.jpg";
+import menBlackTee from "./images/photos/men-black-tee.jpg";
+import menSuitPortrait from "./images/photos/men-suit-portrait.jpg";
 
-// Kid Section 
-import Playstation from "./images/playstation_Img.jpg";
-import Toy_Img from "./images/toys_Img.jpg";
-import GameBackground from "./images/gameBackground_Img.jpg";
-import Game_Img from "./images/game_Img.jpg";
-import Costume_Img from "./images/costume_Img.jpg";
-import Background_Img from "./images/background_Img.jpg";
-import Fun_Img from "./images/fun_Img.jpg";
-import aboutKid_Img from "./images/aboutGame_Img.jpg";
-import categoryTeenGames from "./images/categoryTeensPlaystation.jpg";
-import categoryTeenToy from "./images/categoryTeensToy.jpg";
-import categoryTeenSneaker from "./images/categoryTeensSneaker.jpg";
-import categoryTeenHoodie from "./images/categoryTeensHoody.jpg";
-import categoryTeenShirt from "./images/categoryTeensT-Shirt.jpg";
-import categoryTeenTrouser from "./images/categoryTeensTrouser.jpg";
+// Women
+import womenYellow from "./images/photos/women-yellow.jpg";
+import womenFloral from "./images/photos/women-floral.jpg";
+import womenRedTop from "./images/photos/women-red-top.jpg";
+import womenGown from "./images/photos/women-gown.jpg";
+import womenStreet from "./images/photos/women-street.jpg";
 
-// Women Section 
-import WomenFashion from "./images/womenfashion_Img.jpg";
-import WomenHero_Img1 from "./images/womenHeroSection_Img1.jpg";
-import WomenHero_Img2 from "./images/womenHeroSection_Img2.jpg";
-import WomenHero_Img3 from "./images/womenHeroSection_Img3.jpg";
-import WomenHero_Img4 from "./images/womenHeroSection_Img4.jpg";
-import WomenHero_Img5 from "./images/womenHeroSection_Img5.jpg";
-import WomenHero_Img6 from "./images/womenHeroSection_Img6.jpg";
-import Dress from "./images/womenDress_Img.jpg";
-import Heels from "./images/womenHeels_Img.jpg";
-import Skirts from "./images/womenSkirt_Img.jpg";
-import HandBag from "./images/womenHandbag_Img.jpg";
-import Accessory_Img from "./images/womenAccessory_Img.jpg";
-import Jacket from "./images/womenJacket_Img.jpg"; 
+// Kids & teens
+import kidsFriends from "./images/photos/kids-friends.jpg";
+import kidsWall from "./images/photos/kids-wall.jpg";
+import kidsBackpack from "./images/photos/kids-backpack.jpg";
 
-// Shop Section
-import Shop_Img from "./images/shop_Img.jpg";
-import ShopItem1 from "./images/shopItem1.jpg";
+// Gadgets
+import gadgetHandheld from "./images/photos/gadget-handheld.jpg";
+import gadgetConsole from "./images/photos/gadget-console.jpg";
+import gadgetControllerConsole from "./images/photos/gadget-controller-console.jpg";
+import gadgetsFlatlay from "./images/photos/gadgets-flatlay.jpg";
 
-// Contact Section
-import Contact_Img from "./images/contactHero_Img.jpg";
+// Store
+import storeInterior from "./images/photos/store-interior.jpg";
+import storeCheckout from "./images/photos/store-checkout.jpg";
+import storeBrowsing from "./images/photos/store-browsing.jpg";
+import storeRack from "./images/photos/store-rack.jpg";
+import storeOpenSign from "./images/photos/store-open-sign.jpg";
 
-// About Section
-import AboutHero_Img1 from "./images/aboutHeroSection_Img1.jpg";
-import AboutHero_Img2 from "./images/aboutHeroSection_Img2.jpg";
-import AboutHero_Img3 from "./images/aboutHeroSecction_Img3.jpg";
-import AboutHero_Img4 from "./images/aboutHeroSection_Img4.jpg";
-import AboutHero_Img5 from "./images/aboutHeroSection_Img5.jpg";
-import AboutHero_Img6 from "./images/aboutHeroSection_Img6.jpg";
-import aboutUS_Img1 from "./images/aboutUs_Img1.jpg";
-import aboutUs_Img2 from "./images/aboutUs_Img2.jpg";
-import aboutUs_Img3 from "./images/aboutUs_Img3.jpg";
+// Category cards
+import catShirts from "./images/photos/cat-shirts.jpg";
+import catTees from "./images/photos/cat-tees.jpg";
+import catSmartwatch from "./images/photos/cat-smartwatch.jpg";
+import catSweatshirt from "./images/photos/cat-sweatshirt.jpg";
+import catSneakersBrown from "./images/photos/cat-sneakers-brown.jpg";
+import catPerfume from "./images/photos/cat-perfume.jpg";
+import catHandbag from "./images/photos/cat-handbag.jpg";
+import catSkirt from "./images/photos/cat-skirt.jpg";
+import catJacket from "./images/photos/cat-jacket.jpg";
+import catHeels from "./images/photos/cat-heels.jpg";
+import catEarrings from "./images/photos/cat-earrings.jpg";
+import catJeans from "./images/photos/cat-jeans.jpg";
+import catHoodie from "./images/photos/cat-hoodie.jpg";
+import catKidsTee from "./images/photos/cat-kids-tee.jpg";
+import catToys from "./images/photos/cat-toys.jpg";
+import catSneakersPastel from "./images/photos/cat-sneakers-pastel.jpg";
+import catHeadphones from "./images/photos/cat-headphones.jpg";
+import catFlatlayClothes from "./images/photos/cat-flatlay-clothes.jpg";
+import catGamingPc from "./images/photos/cat-gaming-pc.jpg";
 
+const images = {
+    homeStreetStyle,
+    homeFashionTeal,
+    homeNeonController,
+    homeShopping,
+    menSuit,
+    menCasualWall,
+    menJacketWatch,
+    menBlackTee,
+    menSuitPortrait,
+    womenYellow,
+    womenFloral,
+    womenRedTop,
+    womenGown,
+    womenStreet,
+    kidsFriends,
+    kidsWall,
+    kidsBackpack,
+    gadgetHandheld,
+    gadgetConsole,
+    gadgetControllerConsole,
+    gadgetsFlatlay,
+    storeInterior,
+    storeCheckout,
+    storeBrowsing,
+    storeRack,
+    storeOpenSign,
+    catShirts,
+    catTees,
+    catSmartwatch,
+    catSweatshirt,
+    catSneakersBrown,
+    catPerfume,
+    catHandbag,
+    catSkirt,
+    catJacket,
+    catHeels,
+    catEarrings,
+    catJeans,
+    catHoodie,
+    catKidsTee,
+    catToys,
+    catSneakersPastel,
+    catHeadphones,
+    catFlatlayClothes,
+    catGamingPc,
+};
 
-export default {
-    logo,
-    heroImage,
-    hero,
-    hero2,
-    hero3,
-    hero4,
-    hero5,
-    hero6,
-    hero7,
-    categoryImagesPerfume,
-    categoryImagesshoes,
-    categoryImagessweaters,
-    categoryImagesjerseys,
-    categoryMenWatch,
-    categoryImagesshirts,
-    aboutImage,
-    man,
-    Playstation,
-    Toy_Img,
-    GameBackground,
-    Game_Img,
-    Costume_Img,
-    Background_Img,
-    Fun_Img,
-    WomenFashion,
-    aboutKid_Img,
-    Accessory,
-    Games,
-    Sports,
-    MenFashion,
-    AboutModern_Img,
-    NewArrivals_Img,
-    Shop_Img,
-    ShopItem1,
-    BestSellers_Img,
-    Trending_Img,
-    Contact_Img,
-    AboutHero_Img1,
-    AboutHero_Img2,
-    AboutHero_Img3,
-    AboutHero_Img4,
-    AboutHero_Img5,
-    AboutHero_Img6,
-    WomenHero_Img1,
-    WomenHero_Img2,
-    WomenHero_Img3,
-    WomenHero_Img4,
-    WomenHero_Img5,
-    WomenHero_Img6,
-    Dress,
-    Heels,
-    Skirts,
-    HandBag,
-    Accessory_Img,
-    Jacket,
-    categoryTeenGames,
-    categoryTeenToy,
-    categoryTeenSneaker,
-    categoryTeenHoodie,
-    categoryTeenShirt,
-    categoryTeenTrouser,
-    aboutUS_Img1,
-    aboutUs_Img2,
-    aboutUs_Img3,
-}
+export default images;

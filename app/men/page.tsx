@@ -26,7 +26,7 @@ export default function Men() {
             <CategorySection sectionTitle="Shop men's categories" categoryItem={CategoryItemMen} />
             <AboutCard
                 sectionTitle="Men's fashion at Modern Haven"
-                image={images.aboutImage}
+                image={images.menJacketWatch}
                 paragraph1="Fashion isn't just about trends. It's about presence and everyday confidence. Our collection brings together classic silhouettes, contemporary cuts, and smart essentials for every man's lifestyle: crisp shirts, rugged shoes, cosy knits, and watches that finish the look."
                 paragraph2="Modern men want versatility, from the office to the weekend without trading comfort for style. Whether you're into minimalism or layering textures and tones, we've got pieces that let you express yourself with ease."
                 order="right"

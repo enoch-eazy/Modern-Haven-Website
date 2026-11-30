@@ -21,7 +21,7 @@ export default function ProductCard({ product, priority = false }: { product: Pr
                     className="transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute left-3 top-3 flex flex-col items-start gap-1.5">
-                    {onSale && <span className="rounded-full bg-gold-400 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-brand-950">Sale</span>}
+                    {onSale && <span className="rounded-full bg-volt-400 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-brand-950">Sale</span>}
                     {product.stock <= 0 && <span className="rounded-full bg-gray-900/80 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-white">Sold out</span>}
                     {lowStock && <span className="rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-red-700">Only {product.stock} left</span>}
                 </div>

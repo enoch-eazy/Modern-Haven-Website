@@ -73,20 +73,20 @@ export const NewSection = [
         description: "Fresh drops in tech and fashion.",
         button: "Shop the latest",
         href: "/shop?sort=newest",
-        image: images.NewArrivals_Img,
+        image: images.catFlatlayClothes,
     },
     {
         name: "Best-Sellers",
         description: "The picks everyone keeps coming back for.",
         button: "Shop favourites",
         href: "/shop?featured=true",
-        image: images.BestSellers_Img,
+        image: images.catHeadphones,
     },
     {
         name: "Trending Now",
         description: "What the family is loving this season.",
         button: "Shop the trends",
         href: "/shop",
-        image: images.Trending_Img,
+        image: images.catGamingPc,
     }
 ]

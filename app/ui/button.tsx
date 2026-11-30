@@ -16,11 +16,11 @@ interface ButtonProps {
 }
 
 const variants: Record<Variant, string> = {
-    primary: "bg-brand-900 text-white hover:bg-brand-700",
-    accent: "bg-gold-400 text-brand-950 hover:bg-gold-300",
-    outline: "border border-brand-900/20 text-brand-900 hover:border-brand-900 hover:bg-brand-900 hover:text-white",
-    ghost: "text-brand-900 hover:bg-brand-900/5",
-    light: "bg-white text-brand-900 hover:bg-brand-50",
+    primary: "bg-brand-950 text-white shadow-sm hover:bg-brand-600 hover:shadow-lg hover:shadow-brand-600/25",
+    accent: "bg-volt-400 text-brand-950 shadow-[0_0_0_0] shadow-volt-400/0 hover:bg-volt-300 hover:shadow-[0_8px_30px_-6px] hover:shadow-volt-400/60",
+    outline: "border border-brand-950/15 text-brand-950 hover:border-brand-950 hover:bg-brand-950 hover:text-white",
+    ghost: "text-brand-950 hover:bg-brand-950/5",
+    light: "bg-white text-brand-950 hover:bg-brand-50",
 };
 
 const sizes: Record<Size, string> = {
@@ -30,7 +30,7 @@ const sizes: Record<Size, string> = {
 };
 
 export function buttonClasses({ variant = "primary", size = "md", className = "" }: { variant?: Variant; size?: Size; className?: string } = {}) {
-    return `inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-60 ${variants[variant]} ${sizes[size]} ${className}`;
+    return `inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-[0.97] disabled:cursor-not-allowed disabled:active:scale-100 disabled:opacity-60 ${variants[variant]} ${sizes[size]} ${className}`;
 }
 
 export default function Button({ children, className, onClick, type = "button", disabled, link, variant, size }: ButtonProps) {

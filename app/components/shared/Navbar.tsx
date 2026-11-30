@@ -1,11 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 import { HiOutlineMagnifyingGlass, HiOutlineShoppingBag, HiBars3, HiXMark } from "react-icons/hi2";
-import images from "@/public/images";
+import Logo from "@/app/ui/Logo";
 import { sectionPadding } from "@/app/styles/styles";
 import { MainNav } from "@/app/utils";
 import { useCart } from "../cart/CartProvider";
@@ -39,7 +38,7 @@ function NavLinks({ onNavigate, mobile = false }: { onNavigate?: () => void; mob
                         className={
                             mobile
                                 ? `rounded-xl px-4 py-3 text-base font-medium ${active ? "bg-brand-900 text-white" : "text-gray-700 hover:bg-brand-50"}`
-                                : `relative py-2 text-sm font-medium transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:rounded-full after:bg-gold-400 after:transition-transform ${active ? "text-brand-900 after:scale-x-100" : "text-gray-600 hover:text-brand-900 after:scale-x-0 hover:after:scale-x-100"}`
+                                : `relative py-2 text-sm font-medium transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:rounded-full after:bg-volt-400 after:transition-transform ${active ? "text-brand-900 after:scale-x-100" : "text-gray-600 hover:text-brand-900 after:scale-x-0 hover:after:scale-x-100"}`
                         }
                     >
                         {item.name}
@@ -60,7 +59,7 @@ function CartLink() {
         >
             <HiOutlineShoppingBag className="size-6" />
             {count > 0 && (
-                <span className="absolute -right-0.5 -top-0.5 grid min-w-5 place-items-center rounded-full bg-gold-400 px-1 text-[11px] font-bold leading-5 text-brand-950">
+                <span className="absolute -right-0.5 -top-0.5 grid min-w-5 place-items-center rounded-full bg-volt-400 px-1 text-[11px] font-bold leading-5 text-brand-950">
                     {count > 99 ? "99+" : count}
                 </span>
             )}
@@ -95,9 +94,10 @@ export default function Navbar() {
 
     return (
         <header className="sticky top-0 z-50">
-            <div className="bg-brand-900 text-center text-xs font-medium text-white/90">
+            <div className="bg-brand-950 text-center text-xs font-medium text-white/80">
                 <p className={`${sectionPadding} py-2`}>
-                    Gadgets &amp; fashion for the whole family <span className="mx-2 text-gold-400">•</span> Delivering across selected areas in Lagos
+                    <span className="mr-2 inline-block size-1.5 rounded-full bg-volt-400 align-middle shadow-[0_0_8px_2px] shadow-volt-400/60" />
+                    Gadgets &amp; fashion for the whole family<span className="hidden sm:inline"> · Delivering across selected areas in Lagos</span>
                 </p>
             </div>
             <nav
@@ -115,8 +115,8 @@ export default function Navbar() {
                         >
                             <HiBars3 className="size-6" />
                         </button>
-                        <Link href="/" className="flex items-center" aria-label="Modern Haven home">
-                            <Image src={images.logo} alt="Modern Haven" priority className="h-12 w-auto object-contain" />
+                        <Link href="/" className="flex items-center transition-transform hover:scale-[1.03]" aria-label="Modern Haven home">
+                            <Logo className="[&>span:last-child]:hidden min-[400px]:[&>span:last-child]:inline" />
                         </Link>
                     </div>
 
@@ -135,9 +135,7 @@ export default function Navbar() {
                             <HiOutlineMagnifyingGlass className="size-6" />
                         </Link>
                         <CartLink />
-                        <div className="hidden sm:block">
-                            <AccountMenu />
-                        </div>
+                        <AccountMenu />
                     </div>
                 </div>
             </nav>
@@ -155,7 +153,7 @@ export default function Navbar() {
                 className={`fixed inset-y-0 left-0 z-50 flex w-[85%] max-w-sm flex-col bg-white shadow-xl transition-transform duration-300 lg:hidden ${open ? "translate-x-0" : "-translate-x-full"}`}
             >
                 <div className="flex h-16 items-center justify-between border-b border-gray-100 px-4">
-                    <Image src={images.logo} alt="Modern Haven" className="h-11 w-auto object-contain" />
+                    <Logo />
                     <button
                         type="button"
                         onClick={() => setOpen(false)}

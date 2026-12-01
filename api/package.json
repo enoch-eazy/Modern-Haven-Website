@@ -25,6 +25,7 @@
     "express-rate-limit": "^8.7.5",
     "helmet": "^8.3.0",
     "jsonwebtoken": "^9.0.3",
+    "libphonenumber-js": "^1.13.17",
     "mongoose": "^8.24.11",
     "morgan": "^1.12.1",
     "nodemailer": "^10.6.1",

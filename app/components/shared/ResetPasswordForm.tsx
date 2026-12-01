@@ -7,9 +7,12 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { ApiError, apiFetch, fieldErrors } from "@/lib/api";
 import { buttonClasses } from "@/app/ui/button";
+import Spinner, { ButtonLabel } from "@/app/ui/Spinner";
 import AuthShell from "./AuthShell";
 import OtpInput from "./OtpInput";
 import PasswordInput from "./PasswordInput";
+import { PasswordMatch, PasswordStrength } from "./PasswordStrength";
+import { isStrongPassword } from "@/lib/passwordPolicy";
 import { cooldownFromMessage, useCooldown } from "./useCooldown";
 
 const CODE_LENGTH = 6;
@@ -38,8 +41,9 @@ export default function ResetPasswordForm() {
         const next: Partial<Record<Field, string>> = {};
         if (!/^\S+@\S+\.\S+$/.test(form.email)) next.email = "Enter a valid email address";
         if (form.code.length !== CODE_LENGTH) next.code = `Enter the ${CODE_LENGTH}-digit code from the email`;
-        if (form.password.length < 8) next.password = "Use at least 8 characters";
-        if (form.confirmPassword !== form.password) next.confirmPassword = "Passwords don't match";
+        if (!isStrongPassword(form.password, { email: form.email })) next.password = "Your password doesn't meet all the requirements below";
+        if (!form.confirmPassword) next.confirmPassword = "Confirm your new password";
+        else if (form.confirmPassword !== form.password) next.confirmPassword = "Passwords don't match";
         setErrors(next);
         return Object.keys(next).length === 0;
     };
@@ -69,7 +73,7 @@ export default function ResetPasswordForm() {
         try {
             await apiFetch("/api/auth/reset-password", {
                 method: "POST",
-                body: JSON.stringify({ email: form.email, code: form.code, password: form.password }),
+                body: JSON.stringify({ email: form.email, code: form.code, password: form.password, confirmPassword: form.confirmPassword }),
             });
             toast.success("Your password has been reset.");
             const result = await signIn("credentials", { email: form.email, password: form.password, redirect: false });
@@ -116,9 +120,9 @@ export default function ResetPasswordForm() {
                             type="button"
                             onClick={() => void resend()}
                             disabled={cooldown > 0 || resending}
-                            className="text-sm font-semibold text-brand-700 hover:underline disabled:cursor-not-allowed disabled:text-gray-400 disabled:no-underline"
+                            className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700 hover:underline disabled:cursor-not-allowed disabled:text-gray-400 disabled:no-underline"
                         >
-                            {resending ? "Sending…" : cooldown > 0 ? `Resend in ${cooldown}s` : "Resend code"}
+                            {resending ? <><Spinner className="size-3.5" /> Sending…</> : cooldown > 0 ? `Resend in ${cooldown}s` : "Resend code"}
                         </button>
                     </div>
                     <OtpInput
@@ -132,21 +136,31 @@ export default function ResetPasswordForm() {
                     {errors.code && <p id="code-error" className="mt-1.5 text-sm text-red-600">{errors.code}</p>}
                 </div>
 
-                <div className="grid gap-5 sm:grid-cols-2">
-                    <div>
-                        <label htmlFor="password" className="mb-1.5 block text-sm font-medium text-gray-800">New password</label>
-                        <PasswordInput id="password" autoComplete="new-password" placeholder="8+ characters" value={form.password} onChange={(e) => set("password", e.target.value)} aria-invalid={!!errors.password} />
-                        {errors.password && <p className="mt-1.5 text-sm text-red-600">{errors.password}</p>}
-                    </div>
-                    <div>
-                        <label htmlFor="confirmPassword" className="mb-1.5 block text-sm font-medium text-gray-800">Confirm password</label>
-                        <PasswordInput id="confirmPassword" autoComplete="new-password" value={form.confirmPassword} onChange={(e) => set("confirmPassword", e.target.value)} aria-invalid={!!errors.confirmPassword} />
-                        {errors.confirmPassword && <p className="mt-1.5 text-sm text-red-600">{errors.confirmPassword}</p>}
-                    </div>
+                <div>
+                    <label htmlFor="password" className="mb-1.5 block text-sm font-medium text-gray-800">New password</label>
+                    <PasswordInput
+                        id="password"
+                        autoComplete="new-password"
+                        value={form.password}
+                        onChange={(e) => set("password", e.target.value)}
+                        aria-invalid={!!errors.password}
+                        aria-describedby={`password-rules${errors.password ? " password-error" : ""}`}
+                    />
+                    {errors.password && <p id="password-error" className="mt-1.5 text-sm text-red-600">{errors.password}</p>}
+                    <PasswordStrength id="password-rules" password={form.password} context={{ email: form.email }} />
+                </div>
+                <div>
+                    <label htmlFor="confirmPassword" className="mb-1.5 block text-sm font-medium text-gray-800">Confirm new password</label>
+                    <PasswordInput id="confirmPassword" autoComplete="new-password" value={form.confirmPassword} onChange={(e) => set("confirmPassword", e.target.value)} aria-invalid={!!errors.confirmPassword} />
+                    {errors.confirmPassword ? (
+                        <p className="mt-1.5 text-sm text-red-600">{errors.confirmPassword}</p>
+                    ) : (
+                        <PasswordMatch password={form.password} confirm={form.confirmPassword} />
+                    )}
                 </div>
 
-                <button type="submit" disabled={loading} className={buttonClasses({ size: "lg", className: "w-full" })}>
-                    {loading ? "Resetting…" : "Reset password"}
+                <button type="submit" disabled={loading} aria-busy={loading} className={buttonClasses({ size: "lg", className: "w-full" })}>
+                    <ButtonLabel loading={loading} loadingText="Resetting…">Reset password</ButtonLabel>
                 </button>
 
                 <p className="text-center text-sm text-gray-600">

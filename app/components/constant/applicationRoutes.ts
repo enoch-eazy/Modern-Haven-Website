@@ -13,6 +13,9 @@ export class ApplicationRoutes {
     static readonly Shop = "/shop";
     static readonly Gadgets = "/shop?category=gadgets";
     static readonly Clothing = "/shop?category=clothing";
+    static readonly Perfumes = "/shop?category=perfumes";
+    static readonly Jewelry = "/shop?category=jewelry";
+    static readonly Makeup = "/shop?category=makeup";
     static readonly Cart = "/cart";
     static readonly Checkout = "/checkout";
     static readonly Orders = "/orders";

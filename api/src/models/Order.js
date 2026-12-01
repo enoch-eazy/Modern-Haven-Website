@@ -2,6 +2,8 @@ import mongoose from "mongoose";
 
 export const ORDER_STATUSES = ["pending", "confirmed", "shipped", "delivered", "cancelled"];
 export const PAYMENT_STATUSES = ["unpaid", "paid", "refunded"];
+// "paystack": paid online before we dispatch. "on_delivery": cash or transfer when it arrives.
+export const PAYMENT_METHODS = ["paystack", "on_delivery"];
 
 const orderItemSchema = new mongoose.Schema(
   {
@@ -29,6 +31,13 @@ const orderSchema = new mongoose.Schema(
     total: { type: Number, required: true, min: 0 },
     status: { type: String, enum: ORDER_STATUSES, default: "pending", index: true },
     paymentStatus: { type: String, enum: PAYMENT_STATUSES, default: "unpaid" },
+    paymentMethod: { type: String, enum: PAYMENT_METHODS, default: "on_delivery" },
+    payment: {
+      // Latest Paystack transaction reference for this order (a new one per attempt).
+      reference: { type: String, index: true, sparse: true },
+      channel: { type: String }, // card, bank_transfer, ussd…
+      paidAt: { type: Date },
+    },
     notes: { type: String, maxlength: 500 },
   },
   {

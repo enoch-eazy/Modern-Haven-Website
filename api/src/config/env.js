@@ -3,7 +3,7 @@ import dotenv from "dotenv";
 dotenv.config({ quiet: true });
 
 const list = (value, fallback) =>
-  (value ?? fallback)
+  (value || fallback)
     .split(",")
     .map((item) => item.trim())
     .filter(Boolean);
@@ -23,13 +23,21 @@ export const env = {
     port: Number(process.env.SMTP_PORT ?? 587),
     user: process.env.SMTP_USER,
     pass: process.env.SMTP_PASS,
-    from: process.env.MAIL_FROM ?? "Modern Haven <no-reply@modernhaven.local>",
+    // Gmail only sends "from" the account itself (or a verified alias), so default to SMTP_USER.
+    from: process.env.MAIL_FROM || (process.env.SMTP_USER ? `Modern Haven <${process.env.SMTP_USER}>` : "Modern Haven <no-reply@modernhaven.local>"),
   },
+  // Who gets admin notifications (new customers, paid orders, newsletter sign-ups). Comma-separated.
+  // Defaults to the store's own inbox (SMTP_USER).
+  adminNotifyEmails: list(process.env.ADMIN_NOTIFY_EMAILS, process.env.SMTP_USER ?? ""),
+  // Paystack secret key (sk_test_… or sk_live_…). Without it, online payment is switched off
+  // and checkout falls back to pay on delivery.
+  paystackSecretKey: process.env.PAYSTACK_SECRET_KEY,
 };
 
 export const isProduction = env.nodeEnv === "production";
 export const isTest = env.nodeEnv === "test";
 export const isMailConfigured = Boolean(env.mail.host && env.mail.user && env.mail.pass);
+export const isPaystackConfigured = () => Boolean(env.paystackSecretKey);
 
 export function assertRequiredEnv() {
   const missing = [];

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ButtonLabel } from "./Spinner";
 
 type Variant = "primary" | "accent" | "outline" | "ghost" | "light";
 type Size = "sm" | "md" | "lg";
@@ -9,6 +10,9 @@ interface ButtonProps {
     onClick?: () => void;
     type?: "button" | "submit" | "reset";
     disabled?: boolean;
+    /** Shows a spinner, disables the button and swaps the label for `loadingText` (if given). */
+    loading?: boolean;
+    loadingText?: React.ReactNode;
     /** Renders a link styled as a button instead of a <button>. */
     link?: string;
     variant?: Variant;
@@ -33,7 +37,7 @@ export function buttonClasses({ variant = "primary", size = "md", className = ""
     return `inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-[0.97] disabled:cursor-not-allowed disabled:active:scale-100 disabled:opacity-60 ${variants[variant]} ${sizes[size]} ${className}`;
 }
 
-export default function Button({ children, className, onClick, type = "button", disabled, link, variant, size }: ButtonProps) {
+export default function Button({ children, className, onClick, type = "button", disabled, loading = false, loadingText, link, variant, size }: ButtonProps) {
     const classes = buttonClasses({ variant, size, className });
     if (link) {
         return (
@@ -43,8 +47,8 @@ export default function Button({ children, className, onClick, type = "button", 
         );
     }
     return (
-        <button className={classes} onClick={onClick} type={type} disabled={disabled}>
-            {children}
+        <button className={classes} onClick={onClick} type={type} disabled={disabled || loading} aria-busy={loading || undefined}>
+            <ButtonLabel loading={loading} loadingText={loadingText}>{children}</ButtonLabel>
         </button>
     );
 }

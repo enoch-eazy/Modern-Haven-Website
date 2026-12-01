@@ -8,7 +8,7 @@ import { badRequest, conflict } from "../utils/httpError.js";
  * database, never from the request. Stock is reserved with conditional updates
  * and released again if any line can't be fulfilled.
  */
-export async function placeOrder(user, { items, delivery, notes }) {
+export async function placeOrder(user, { items, delivery, notes, paymentMethod = "on_delivery" }) {
   // Merge duplicate lines for the same product.
   const quantities = new Map();
   for (const { productId, quantity } of items) {
@@ -54,6 +54,7 @@ export async function placeOrder(user, { items, delivery, notes }) {
       delivery: { ...delivery, landmark: zone.name, fee: zone.fee },
       subtotal,
       total: subtotal + zone.fee,
+      paymentMethod,
       notes,
     });
   } catch (error) {

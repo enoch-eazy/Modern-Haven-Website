@@ -7,28 +7,28 @@ import { StaticImageData } from "next/image";
 export const CategoryItem: CategoryItem[] = [
     { image: images.menSuitPortrait, Item: "Men's fashion", href: "/shop?category=clothing&audience=men" },
     { image: images.womenGown, Item: "Women's fashion", href: "/shop?category=clothing&audience=women" },
-    { image: images.kidsFriends, Item: "Kids & teens", href: "/shop?audience=kids" },
-    { image: images.catSmartwatch, Item: "Watches & fitness", href: "/shop?subcategory=fitness" },
-    { image: images.catHeadphones, Item: "Audio & accessories", href: "/shop?q=accessory" },
-    { image: images.gadgetHandheld, Item: "Games & consoles", href: "/shop?category=gadgets" },
+    { image: images.catPerfumeRose, Item: "Perfumes", href: "/shop?category=perfumes" },
+    { image: images.catNecklace, Item: "Jewelry", href: "/shop?category=jewelry" },
+    { image: images.catMakeupPalette, Item: "Makeup", href: "/shop?category=makeup" },
+    { image: images.gadgetHandheld, Item: "Games & gadgets", href: "/shop?category=gadgets" },
 ];
 
 export const CategoryItemMen: CategoryItem[] = [
     { image: images.catShirts, Item: "Shirts", href: "/shop?audience=men&subcategory=shirts" },
-    { image: images.catTees, Item: "Tees & jerseys", href: "/shop?audience=men&subcategory=jerseys" },
+    { image: images.catCologne, Item: "Fragrance", href: "/shop?category=perfumes&audience=men,unisex" },
     { image: images.catSmartwatch, Item: "Watches", href: "/shop?audience=men&subcategory=watches" },
+    { image: images.catMenBracelet, Item: "Bracelets & chains", href: "/shop?category=jewelry&audience=men" },
     { image: images.catSweatshirt, Item: "Sweaters", href: "/shop?audience=men&subcategory=sweaters" },
     { image: images.catSneakersBrown, Item: "Shoes", href: "/shop?audience=men&subcategory=shoes" },
-    { image: images.catPerfume, Item: "Fragrance", href: "/shop?audience=men&subcategory=perfume" },
 ];
 
 export const CategoryItemWomen: CategoryItem[] = [
     { image: images.womenFloral, Item: "Dresses", href: "/shop?audience=women&subcategory=dresses" },
+    { image: images.catMakeupSet, Item: "Makeup", href: "/shop?category=makeup" },
+    { image: images.catPerfumeRose, Item: "Perfume", href: "/shop?category=perfumes&audience=women,unisex" },
+    { image: images.catNecklace, Item: "Jewelry", href: "/shop?category=jewelry&audience=women" },
     { image: images.catHandbag, Item: "Handbags", href: "/shop?audience=women&subcategory=handbags" },
-    { image: images.catSkirt, Item: "Skirts", href: "/shop?audience=women&subcategory=skirts" },
     { image: images.catJacket, Item: "Jackets", href: "/shop?audience=women&subcategory=jackets" },
-    { image: images.catHeels, Item: "Heels", href: "/shop?audience=women&subcategory=heels" },
-    { image: images.catEarrings, Item: "Accessories", href: "/shop?audience=women&subcategory=accessories" },
 ];
 
 export const CategoryItemKids: CategoryItem[] = [

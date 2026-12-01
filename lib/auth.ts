@@ -8,6 +8,7 @@ function toSessionUser(user: ApiUser, token: string): User {
         name: `${user.firstName} ${user.lastName}`,
         email: user.email,
         role: user.role,
+        gender: user.gender,
         accessToken: token,
     };
 }
@@ -65,6 +66,7 @@ export const authOptions: NextAuthOptions = {
             if (user) {
                 token.id = user.id;
                 token.role = user.role;
+                token.gender = user.gender;
                 token.accessToken = user.accessToken;
             }
             return token;
@@ -74,6 +76,7 @@ export const authOptions: NextAuthOptions = {
             if (session.user) {
                 session.user.id = token.id ?? "";
                 session.user.role = token.role ?? "customer";
+                session.user.gender = token.gender;
             }
             return session;
         },

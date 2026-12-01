@@ -6,6 +6,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { ApiError, apiFetch } from "@/lib/api";
 import { buttonClasses } from "@/app/ui/button";
+import { ButtonLabel } from "@/app/ui/Spinner";
 import AuthShell from "./AuthShell";
 
 export default function ForgotPasswordForm() {
@@ -58,8 +59,8 @@ export default function ForgotPasswordForm() {
                         className="input-field"
                     />
                 </div>
-                <button type="submit" disabled={loading} className={buttonClasses({ size: "lg", className: "w-full" })}>
-                    {loading ? "Sending code…" : "Send reset code"}
+                <button type="submit" disabled={loading} aria-busy={loading} className={buttonClasses({ size: "lg", className: "w-full" })}>
+                    <ButtonLabel loading={loading} loadingText="Sending code…">Send reset code</ButtonLabel>
                 </button>
                 <p className="text-center text-sm text-gray-600">
                     Remembered it? <Link href="/login" className="font-semibold text-brand-700 hover:underline">Back to log in</Link>

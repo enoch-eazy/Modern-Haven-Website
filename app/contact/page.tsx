@@ -8,16 +8,17 @@ import images from "@/public/images";
 import { ApiError, apiFetch } from "@/lib/api";
 import { sectionPadding } from "../styles/styles";
 import { buttonClasses } from "../ui/button";
-import { Socials } from "../utils";
+import { ButtonLabel } from "../ui/Spinner";
+import { STORE_EMAIL, STORE_LOCATION, STORE_PHONE, Socials } from "../utils";
 import PageHero from "../components/shared/PageHero";
 
 const EMPTY = { fullName: "", email: "", phoneNumber: "", subject: "", message: "" };
 type Field = keyof typeof EMPTY;
 
 const contactCards = [
-    { icon: HiOutlinePhone, title: "Call us", value: "+234 907 341 0982", href: "tel:+2349073410982" },
-    { icon: HiOutlineEnvelope, title: "Email us", value: "jesulanaenoch@gmail.com", href: "mailto:jesulanaenoch@gmail.com" },
-    { icon: HiOutlineMapPin, title: "Visit", value: "25 Fadare Street, Mile 12, Lagos", href: "https://maps.app.goo.gl/SYgvtehGYS3Btdk16" },
+    { icon: HiOutlinePhone, title: "Call us", value: STORE_PHONE.display, href: STORE_PHONE.href },
+    ...(STORE_EMAIL ? [{ icon: HiOutlineEnvelope, title: "Email us", value: STORE_EMAIL, href: `mailto:${STORE_EMAIL}` }] : []),
+    { icon: HiOutlineMapPin, title: "Based in", value: STORE_LOCATION.display, href: STORE_LOCATION.href },
 ];
 
 export default function Contact() {
@@ -72,7 +73,7 @@ export default function Contact() {
                 Questions about a product, an order, or delivery to your area? Send us a message and we&apos;ll get back to you.
             </PageHero>
 
-            <div className={`${sectionPadding} relative z-10 -mt-12 grid gap-4 md:grid-cols-3`}>
+            <div className={`${sectionPadding} relative z-10 -mt-12 grid gap-4 ${contactCards.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
                 {contactCards.map(({ icon: Icon, title, value, href }) => (
                     <Link
                         key={title}
@@ -121,16 +122,16 @@ export default function Contact() {
                         <textarea id="message" name="message" value={form.message} onChange={update} rows={5} aria-invalid={!!errors.message} className="input-field resize-none" />
                         {errors.message && <p className="mt-1.5 text-sm text-red-600">{errors.message}</p>}
                     </div>
-                    <button type="submit" disabled={submitting} className={buttonClasses({ size: "lg", className: "w-full sm:w-fit" })}>
-                        {submitting ? "Sending…" : "Send message"}
+                    <button type="submit" disabled={submitting} aria-busy={submitting} className={buttonClasses({ size: "lg", className: "w-full sm:w-fit" })}>
+                        <ButtonLabel loading={submitting} loadingText="Sending…">Send message</ButtonLabel>
                     </button>
                 </form>
             </section>
 
             <div className="h-[420px] w-full">
                 <iframe
-                    title="Map showing 25 Fadare Street, Mile 12, Lagos"
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3963.211034321218!2d3.3333333!3d6.5243794!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x103b8b2ae68937f9%3A0x9a1f39206b449b0e!2s25%20Fadare%20St%2C%20Mile%2012%2C%20Lagos!5e0!3m2!1sen!2sng!4v1720432100000!5m2!1sen!2sng"
+                    title="Map of Lagos, Nigeria"
+                    src="https://www.google.com/maps?q=Lagos%2C%20Nigeria&z=11&output=embed"
                     className="h-full w-full border-0"
                     allowFullScreen
                     loading="lazy"

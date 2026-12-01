@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
+import Form from "next/form";
 import Link from "next/link";
 import { HiOutlineMagnifyingGlass } from "react-icons/hi2";
-import { ApiError, apiFetch, type ProductList } from "@/lib/api";
+import { getServerSession } from "next-auth";
+import { ApiError, apiFetch, audienceForGender, type ProductList } from "@/lib/api";
+import { authOptions } from "@/lib/auth";
 import { AUDIENCE_LABELS, CATEGORY_LABELS, titleCase } from "@/lib/format";
 import { sectionPadding } from "../styles/styles";
 import ProductCard from "../components/product/ProductCard";
+import SearchButton from "./SearchButton";
 import SortSelect from "./SortSelect";
 
 export const dynamic = "force-dynamic";
@@ -16,6 +20,9 @@ const CATEGORY_OPTIONS = [
     { value: undefined, label: "Everything" },
     { value: "gadgets", label: CATEGORY_LABELS.gadgets },
     { value: "clothing", label: CATEGORY_LABELS.clothing },
+    { value: "perfumes", label: CATEGORY_LABELS.perfumes },
+    { value: "jewelry", label: CATEGORY_LABELS.jewelry },
+    { value: "makeup", label: CATEGORY_LABELS.makeup },
 ];
 const AUDIENCE_OPTIONS = [
     { value: undefined, label: "Everyone" },
@@ -46,7 +53,9 @@ function pageTitle(filters: Filters) {
     if (filters.q) return `Results for “${filters.q}”`;
     if (filters.featured === "true") return "Best-sellers";
     const parts: string[] = [];
-    if (filters.audience && filters.audience in AUDIENCE_LABELS) parts.push(AUDIENCE_LABELS[filters.audience as keyof typeof AUDIENCE_LABELS]);
+    // "men,unisex" (from department pages) reads as "Men".
+    const audience = filters.audience?.split(",").find((a) => a !== "unisex");
+    if (audience && audience in AUDIENCE_LABELS) parts.push(AUDIENCE_LABELS[audience as keyof typeof AUDIENCE_LABELS]);
     if (filters.subcategory) parts.push(titleCase(filters.subcategory));
     else if (filters.category && filters.category in CATEGORY_LABELS) parts.push(CATEGORY_LABELS[filters.category as keyof typeof CATEGORY_LABELS]);
     return parts.length ? parts.join(" · ") : "All products";
@@ -91,6 +100,13 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
     const query = new URLSearchParams({ limit: "12" });
     for (const [key, value] of Object.entries(filters)) if (value) query.set(key, value);
 
+    // Signed-in shoppers see their department's products first, unless they picked a department
+    // or a sort order themselves.
+    const session = await getServerSession(authOptions);
+    const boost = audienceForGender(session?.user.gender);
+    const personalised = Boolean(boost && !filters.audience && !filters.sort && !filters.q);
+    if (personalised) query.set("boost", boost!);
+
     let data: ProductList | null = null;
     let error: string | null = null;
     try {
@@ -109,7 +125,15 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
                         <Link href="/" className="hover:text-brand-700">Home</Link> <span className="mx-1">/</span> <span>Shop</span>
                     </nav>
                     <h1 className="mt-2 text-3xl font-bold tracking-tight text-ink md:text-4xl">{pageTitle(filters)}</h1>
-                    <form action="/shop" className="mt-6 flex max-w-xl items-center gap-2" role="search">
+                    {personalised && (
+                        <p className="mt-2 text-sm text-gray-600">
+                            Picked for you: {boost === "men" ? "men's" : "women's"} pieces first.{" "}
+                            <Link href={shopHref(filters, { sort: "newest" })} className="font-semibold text-brand-700 underline underline-offset-2">
+                                Show everything by newest
+                            </Link>
+                        </p>
+                    )}
+                    <Form action="/shop" className="mt-6 flex max-w-xl items-center gap-2" role="search">
                         {filters.category && <input type="hidden" name="category" value={filters.category} />}
                         {filters.audience && <input type="hidden" name="audience" value={filters.audience} />}
                         <label className="relative flex-1">
@@ -118,14 +142,12 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
                             <input
                                 name="q"
                                 defaultValue={filters.q}
-                                placeholder="Search consoles, dresses, sneakers…"
+                                placeholder="Search consoles, dresses, perfume…"
                                 className="input-field rounded-full pl-11"
                             />
                         </label>
-                        <button type="submit" className="h-11 rounded-full bg-ink px-5 text-sm font-semibold text-surface hover:bg-volt-500 hover:text-white">
-                            Search
-                        </button>
-                    </form>
+                        <SearchButton />
+                    </Form>
                 </div>
             </div>
 
@@ -145,7 +167,7 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
                         <p className="text-sm text-gray-600">
                             {data ? `${data.total} product${data.total === 1 ? "" : "s"}` : " "}
                         </p>
-                        <SortSelect value={filters.sort ?? "newest"} />
+                        <SortSelect value={filters.sort ?? "newest"} personalised={personalised} />
                     </div>
 
                     {error && (

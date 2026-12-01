@@ -2,6 +2,7 @@ import Link from "next/link";
 import Logo from "@/app/ui/Logo";
 import { sectionPadding } from "@/app/styles/styles";
 import { Contact, FooterHelpLinks, FooterShopLinks, Socials } from "@/app/utils";
+import NewsletterForm from "./NewsletterForm";
 
 function ColumnTitle({ children }: { children: React.ReactNode }) {
     return <h2 className="font-mono text-[0.7rem] font-medium uppercase tracking-[0.2em] text-white/45">{children}</h2>;
@@ -33,8 +34,8 @@ export default function Footer() {
                         <Logo tone="light" />
                     </Link>
                     <p className="mt-6 max-w-xs text-[0.95rem] leading-relaxed text-white/60">
-                        Gadgets and clothing for the whole family. Consoles and watches next to everyday fashion for men,
-                        women, and kids, all in one cart.
+                        Gadgets, clothing, perfumes, jewelry and makeup for the whole family. Consoles and watches next to
+                        everyday fashion and beauty, all in one cart.
                     </p>
                     <ul className="mt-8 flex gap-2">
                         {Socials.map((social) => (
@@ -51,6 +52,7 @@ export default function Footer() {
                             </li>
                         ))}
                     </ul>
+                    <NewsletterForm />
                 </div>
 
                 <div className="grid grid-cols-2 gap-10 sm:grid-cols-[1fr_1fr_1.6fr] md:col-span-7 lg:col-span-7 lg:col-start-6">

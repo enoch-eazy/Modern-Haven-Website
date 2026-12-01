@@ -147,7 +147,10 @@
     outline-offset: 2px;
   }
   button:not(:disabled),
-  [role="button"]:not(:disabled) {
+  [role="button"]:not(:disabled),
+  select:not(:disabled),
+  [role="option"],
+  label:has(> input[type="checkbox"], > input[type="radio"]) {
     cursor: pointer;
   }
 }

@@ -1,9 +1,11 @@
 import { Router } from "express";
 import { z } from "zod";
+import { isPaystackConfigured } from "../config/env.js";
 import { requireAuth } from "../middleware/auth.js";
-import { Order } from "../models/Order.js";
+import { Order, PAYMENT_METHODS } from "../models/Order.js";
 import { cancelOrder, placeOrder } from "../services/orders.js";
 import { badRequest, forbidden, notFound } from "../utils/httpError.js";
+import { phoneNumber } from "../utils/phone.js";
 import { assertObjectId, objectId, parse } from "../utils/validate.js";
 
 const router = Router();
@@ -17,8 +19,9 @@ const createOrderSchema = z.object({
   delivery: z.object({
     address: z.string().trim().min(5, "Enter your delivery address").max(300),
     landmark: z.string().trim().min(1, "Choose the closest landmark").max(80),
-    phoneNumber: z.string().trim().regex(/^\+?[0-9]{7,15}$/, "Enter a valid phone number"),
+    phoneNumber,
   }),
+  paymentMethod: z.enum(PAYMENT_METHODS).default("on_delivery"),
   notes: z.string().trim().max(500).optional(),
 });
 
@@ -31,7 +34,11 @@ async function findOwnOrder(req) {
 }
 
 router.post("/", async (req, res) => {
-  const order = await placeOrder(req.user, parse(createOrderSchema, req.body));
+  const data = parse(createOrderSchema, req.body);
+  if (data.paymentMethod === "paystack" && !isPaystackConfigured()) {
+    throw badRequest("Online payment isn't available right now. Please choose pay on delivery.");
+  }
+  const order = await placeOrder(req.user, data);
   res.status(201).json({ order });
 });
 
@@ -48,6 +55,9 @@ router.post("/:id/cancel", async (req, res) => {
   const order = await findOwnOrder(req);
   if (order.status !== "pending") {
     throw badRequest("Only pending orders can be cancelled. Please contact us for help.");
+  }
+  if (order.paymentStatus === "paid") {
+    throw badRequest("This order has been paid for. Please contact us to cancel it and get a refund.");
   }
   res.json({ order: await cancelOrder(order) });
 });

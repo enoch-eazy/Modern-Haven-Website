@@ -3,7 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import { HiOutlineArrowPath, HiOutlineChatBubbleLeftRight, HiOutlineTruck } from "react-icons/hi2";
-import { ApiError, apiFetch, type Product, type ProductList } from "@/lib/api";
+import { getServerSession } from "next-auth";
+import { ApiError, apiFetch, audienceForGender, type Product, type ProductList } from "@/lib/api";
+import { authOptions } from "@/lib/auth";
 import { AUDIENCE_LABELS, CATEGORY_LABELS, productImage, titleCase } from "@/lib/format";
 import { sectionPadding } from "../../styles/styles";
 import AddToCartButton from "../../components/product/AddToCartButton";
@@ -32,8 +34,12 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 }
 
 async function getRelated(product: Product) {
+    const session = await getServerSession(authOptions);
+    const boost = audienceForGender(session?.user.gender);
+    const query = new URLSearchParams({ category: product.category, limit: "5" });
+    if (boost) query.set("boost", boost);
     try {
-        const { items } = await apiFetch<ProductList>(`/api/products?category=${product.category}&limit=5`, { cache: "no-store" });
+        const { items } = await apiFetch<ProductList>(`/api/products?${query}`, { cache: "no-store" });
         return items.filter((item) => item.id !== product.id).slice(0, 4);
     } catch {
         return [];
@@ -113,7 +119,7 @@ export default async function ProductPage({ params }: Params) {
                         </li>
                         <li className="flex gap-3 p-4">
                             <HiOutlineArrowPath className="size-5 shrink-0 text-brand-600" />
-                            <span><strong className="font-semibold text-gray-900">Changed your mind?</strong> You can cancel a pending order from your orders page.</span>
+                            <span><strong className="font-semibold text-gray-900">Pay your way.</strong> Pay on delivery, or securely online by card, transfer or USSD where offered at checkout. Unpaid orders can be cancelled until they&apos;re confirmed.</span>
                         </li>
                         <li className="flex gap-3 p-4">
                             <HiOutlineChatBubbleLeftRight className="size-5 shrink-0 text-brand-600" />

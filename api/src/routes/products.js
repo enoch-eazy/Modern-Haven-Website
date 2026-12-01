@@ -18,9 +18,17 @@ const SORTS = {
 
 const booleanParam = z.enum(["true", "false"]).transform((value) => value === "true");
 
+/** "men" or "men,unisex" -> ["men"] / ["men", "unisex"] */
+const audienceList = z
+  .string()
+  .transform((value) => value.split(",").map((item) => item.trim()).filter(Boolean))
+  .pipe(z.array(z.enum(AUDIENCES)).min(1).max(AUDIENCES.length));
+
 const listQuerySchema = z.object({
   category: z.enum(CATEGORIES).optional(),
-  audience: z.enum(AUDIENCES).optional(),
+  audience: audienceList.optional(),
+  // Personalisation: products for this audience come first, then unisex ones, then the rest.
+  boost: z.enum(["men", "women"]).optional(),
   subcategory: z.string().trim().toLowerCase().max(60).optional(),
   q: z.string().trim().max(100).optional(),
   featured: booleanParam.optional(),
@@ -71,6 +79,32 @@ function visibilityFilter(req) {
   return req.user?.role === "admin" && req.query.includeInactive === "true" ? {} : { isActive: true };
 }
 
+/** Same as a normal listing, but ranks `audience` first and unisex second. */
+async function boostedProducts(filter, audience, sort, skip, limit) {
+  const docs = await Product.aggregate([
+    { $match: filter },
+    {
+      $addFields: {
+        _rank: {
+          $switch: {
+            branches: [
+              { case: { $eq: ["$audience", audience] }, then: 2 },
+              { case: { $eq: ["$audience", "unisex"] }, then: 1 },
+            ],
+            default: 0,
+          },
+        },
+      },
+    },
+    { $sort: { _rank: -1, ...sort, _id: 1 } },
+    { $skip: skip },
+    { $limit: limit },
+    { $project: { _rank: 0 } },
+  ]);
+  // Hydrate so the response looks exactly like Product.find() output (id instead of _id, etc).
+  return docs.map((doc) => Product.hydrate(doc));
+}
+
 async function optionalAuth(req, res, next) {
   if (!req.get("authorization")) return next();
   return requireAuth(req, res, next);
@@ -80,7 +114,7 @@ router.get("/", optionalAuth, async (req, res) => {
   const query = parse(listQuerySchema, req.query);
   const filter = { ...visibilityFilter(req) };
   if (query.category) filter.category = query.category;
-  if (query.audience) filter.audience = query.audience;
+  if (query.audience) filter.audience = query.audience.length === 1 ? query.audience[0] : { $in: query.audience };
   if (query.subcategory) filter.subcategory = query.subcategory;
   if (query.featured !== undefined) filter.featured = query.featured;
   if (query.minPrice !== undefined || query.maxPrice !== undefined) {
@@ -93,11 +127,11 @@ router.get("/", optionalAuth, async (req, res) => {
     filter.$or = [{ name: pattern }, { description: pattern }, { tags: pattern }];
   }
 
+  const skip = (query.page - 1) * query.limit;
   const [items, total] = await Promise.all([
-    Product.find(filter)
-      .sort(SORTS[query.sort])
-      .skip((query.page - 1) * query.limit)
-      .limit(query.limit),
+    query.boost
+      ? boostedProducts(filter, query.boost, SORTS[query.sort], skip, query.limit)
+      : Product.find(filter).sort(SORTS[query.sort]).skip(skip).limit(query.limit),
     Product.countDocuments(filter),
   ]);
 

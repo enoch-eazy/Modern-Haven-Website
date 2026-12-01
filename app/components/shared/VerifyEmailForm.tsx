@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { ApiError, apiFetch, type ApiUser } from "@/lib/api";
 import { buttonClasses } from "@/app/ui/button";
+import Spinner, { ButtonLabel } from "@/app/ui/Spinner";
 import AuthShell from "./AuthShell";
 import { safeCallbackUrl } from "./LoginForm";
 import OtpInput from "./OtpInput";
@@ -145,8 +146,8 @@ export default function VerifyEmailForm() {
                     <p className="mt-2 text-xs text-gray-500">The code expires in 10 minutes. Check your spam folder if you can&apos;t find it.</p>
                 </div>
 
-                <button type="submit" disabled={loading} className={buttonClasses({ size: "lg", className: "w-full" })}>
-                    {loading ? "Verifying…" : "Verify email"}
+                <button type="submit" disabled={loading} aria-busy={loading} className={buttonClasses({ size: "lg", className: "w-full" })}>
+                    <ButtonLabel loading={loading} loadingText="Verifying…">Verify email</ButtonLabel>
                 </button>
 
                 <div className="flex flex-col items-center gap-2 text-sm text-gray-600 sm:flex-row sm:justify-between">
@@ -156,9 +157,9 @@ export default function VerifyEmailForm() {
                             type="button"
                             onClick={() => void resend()}
                             disabled={cooldown > 0 || resending}
-                            className="font-semibold text-brand-700 hover:underline disabled:cursor-not-allowed disabled:text-gray-400 disabled:no-underline"
+                            className="inline-flex items-center gap-1.5 font-semibold text-brand-700 hover:underline disabled:cursor-not-allowed disabled:text-gray-400 disabled:no-underline"
                         >
-                            {resending ? "Sending…" : cooldown > 0 ? `Resend in ${cooldown}s` : "Resend code"}
+                            {resending ? <><Spinner className="size-3.5" /> Sending…</> : cooldown > 0 ? `Resend in ${cooldown}s` : "Resend code"}
                         </button>
                     </span>
                     <Link href="/signup" className="font-semibold text-brand-700 hover:underline">Use a different email</Link>

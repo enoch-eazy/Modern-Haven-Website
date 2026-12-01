@@ -6,10 +6,12 @@ export const API_URL = (
     (typeof window === "undefined" ? process.env.API_URL : undefined) ?? PUBLIC_API_URL
 ).replace(/\/$/, "");
 
-export type Category = "gadgets" | "clothing";
+export type Category = "gadgets" | "clothing" | "perfumes" | "jewelry" | "makeup";
 export type Audience = "men" | "women" | "kids" | "unisex";
+export type Gender = "female" | "male" | "prefer_not_to_say";
 export type OrderStatus = "pending" | "confirmed" | "shipped" | "delivered" | "cancelled";
 export type PaymentStatus = "unpaid" | "paid" | "refunded";
+export type PaymentMethod = "paystack" | "on_delivery";
 
 export interface Product {
     id: string;
@@ -51,6 +53,8 @@ export interface Order {
     total: number;
     status: OrderStatus;
     paymentStatus: PaymentStatus;
+    paymentMethod: PaymentMethod;
+    payment?: { reference?: string; channel?: string; paidAt?: string };
     notes?: string;
     createdAt: string;
 }
@@ -61,8 +65,16 @@ export interface ApiUser {
     lastName: string;
     email: string;
     phoneNumber?: string;
+    gender?: Gender;
     role: "customer" | "admin";
     emailVerified: boolean;
+}
+
+/** Which department to feature for a shopper, from the gender they gave at sign-up. */
+export function audienceForGender(gender?: Gender | null): "men" | "women" | undefined {
+    if (gender === "male") return "men";
+    if (gender === "female") return "women";
+    return undefined;
 }
 
 /** Login error that means "right password, but the email isn't verified yet". */

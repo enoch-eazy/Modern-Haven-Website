@@ -4,6 +4,7 @@ import { requireAdmin, requireAuth } from "../middleware/auth.js";
 import { ContactMessage } from "../models/ContactMessage.js";
 import { ORDER_STATUSES, Order, PAYMENT_STATUSES } from "../models/Order.js";
 import { Product } from "../models/Product.js";
+import { Subscriber } from "../models/Subscriber.js";
 import { ROLES, User } from "../models/User.js";
 import { cancelOrder } from "../services/orders.js";
 import { badRequest, notFound } from "../utils/httpError.js";
@@ -26,7 +27,7 @@ async function paginate(Model, filter, { page, limit }, sort = { createdAt: -1 }
 }
 
 router.get("/stats", async (_req, res) => {
-  const [products, lowStock, customers, ordersByStatus, revenue, unreadMessages] = await Promise.all([
+  const [products, lowStock, customers, ordersByStatus, revenue, unreadMessages, subscribers] = await Promise.all([
     Product.countDocuments({ isActive: true }),
     Product.countDocuments({ isActive: true, stock: { $lte: 5 } }),
     User.countDocuments({ role: "customer" }),
@@ -36,6 +37,7 @@ router.get("/stats", async (_req, res) => {
       { $group: { _id: null, total: { $sum: "$total" } } },
     ]),
     ContactMessage.countDocuments({ isRead: false }),
+    Subscriber.countDocuments({ unsubscribedAt: { $exists: false } }),
   ]);
   res.json({
     products,
@@ -47,6 +49,7 @@ router.get("/stats", async (_req, res) => {
     ])),
     paidRevenue: revenue[0]?.total ?? 0,
     unreadMessages,
+    subscribers,
   });
 });
 
@@ -107,6 +110,14 @@ router.get("/messages", async (req, res) => {
   const query = parse(z.object({ ...pagination, unread: z.enum(["true", "false"]).optional() }), req.query);
   const filter = query.unread === "true" ? { isRead: false } : {};
   res.json(await paginate(ContactMessage, filter, query));
+});
+
+router.get("/subscribers", async (req, res) => {
+  const query = parse(z.object({ ...pagination, active: z.enum(["true", "false"]).optional() }), req.query);
+  const filter = {};
+  if (query.active === "true") filter.unsubscribedAt = { $exists: false };
+  if (query.active === "false") filter.unsubscribedAt = { $exists: true };
+  res.json(await paginate(Subscriber, filter, query));
 });
 
 router.patch("/messages/:id", async (req, res) => {

@@ -18,7 +18,7 @@ export default function Men() {
                 eyebrow="Men"
                 plaintitle="Your"
                 highlightedtitle="cozy era"
-                description="Peak comfy-chic with new essentials, plus the watches and gadgets to match."
+                description="Peak comfy-chic with new essentials, plus the fragrance, watches and chains to match."
                 image={ImageMenCarousel}
                 primaryCta={{ label: "Shop men's clothing", href: "/shop?category=clothing&audience=men" }}
                 secondaryCta={{ label: "Men's gadgets", href: "/shop?category=gadgets&audience=men" }}

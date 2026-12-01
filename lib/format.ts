@@ -1,4 +1,4 @@
-import type { Audience, Category, OrderStatus } from "./api";
+import type { Audience, Category, OrderStatus, PaymentMethod } from "./api";
 
 const naira = new Intl.NumberFormat("en-NG", {
     style: "currency",
@@ -14,6 +14,9 @@ export const formatDate = (iso: string) =>
 export const CATEGORY_LABELS: Record<Category, string> = {
     gadgets: "Gadgets",
     clothing: "Clothing",
+    perfumes: "Perfumes",
+    jewelry: "Jewelry",
+    makeup: "Makeup",
 };
 
 export const AUDIENCE_LABELS: Record<Audience, string> = {
@@ -29,6 +32,11 @@ export const STATUS_STYLES: Record<OrderStatus, string> = {
     shipped: "bg-indigo-50 text-indigo-800 ring-indigo-200",
     delivered: "bg-emerald-50 text-emerald-800 ring-emerald-200",
     cancelled: "bg-gray-100 text-gray-600 ring-gray-200",
+};
+
+export const PAYMENT_LABELS: Record<PaymentMethod, string> = {
+    paystack: "Paid online (Paystack)",
+    on_delivery: "Pay on delivery",
 };
 
 export const PLACEHOLDER_IMAGE = "/images/photos/store-rack.jpg";

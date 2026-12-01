@@ -45,7 +45,6 @@ import catTees from "./images/photos/cat-tees.jpg";
 import catSmartwatch from "./images/photos/cat-smartwatch.jpg";
 import catSweatshirt from "./images/photos/cat-sweatshirt.jpg";
 import catSneakersBrown from "./images/photos/cat-sneakers-brown.jpg";
-import catPerfume from "./images/photos/cat-perfume.jpg";
 import catHandbag from "./images/photos/cat-handbag.jpg";
 import catSkirt from "./images/photos/cat-skirt.jpg";
 import catJacket from "./images/photos/cat-jacket.jpg";
@@ -59,6 +58,17 @@ import catSneakersPastel from "./images/photos/cat-sneakers-pastel.jpg";
 import catHeadphones from "./images/photos/cat-headphones.jpg";
 import catFlatlayClothes from "./images/photos/cat-flatlay-clothes.jpg";
 import catGamingPc from "./images/photos/cat-gaming-pc.jpg";
+
+// Perfumes, jewelry & makeup (unbranded products only)
+import catCologne from "./images/photos/cat-cologne.jpg";
+import catPerfumeRose from "./images/photos/cat-perfume-rose.jpg";
+import catPerfumeFrosted from "./images/photos/cat-perfume-frosted.jpg";
+import catNecklace from "./images/photos/cat-necklace.jpg";
+import catRings from "./images/photos/cat-rings.jpg";
+import catMenBracelet from "./images/photos/cat-men-bracelet.jpg";
+import catMakeupPalette from "./images/photos/cat-makeup-palette.jpg";
+import catMakeupSet from "./images/photos/cat-makeup-set.jpg";
+import catLipSwatches from "./images/photos/cat-lip-swatches.jpg";
 
 const images = {
     homeStreetStyle,
@@ -92,7 +102,6 @@ const images = {
     catSmartwatch,
     catSweatshirt,
     catSneakersBrown,
-    catPerfume,
     catHandbag,
     catSkirt,
     catJacket,
@@ -106,6 +115,15 @@ const images = {
     catHeadphones,
     catFlatlayClothes,
     catGamingPc,
+    catCologne,
+    catPerfumeRose,
+    catPerfumeFrosted,
+    catNecklace,
+    catRings,
+    catMenBracelet,
+    catMakeupPalette,
+    catMakeupSet,
+    catLipSwatches,
 };
 
 export default images;

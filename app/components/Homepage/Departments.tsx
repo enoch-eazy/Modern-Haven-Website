@@ -43,16 +43,26 @@ function Tile({ href, image, title, text, tag, position = "center" }: TileProps)
     );
 }
 
-/** Bento grid: the two big worlds (gadgets, clothing), then the three departments. */
-export default function Departments() {
+const MEN: TileProps = { href: "/men", image: images.menCasualWall, title: "Men", text: "Shirts, shoes, fragrance, watches", position: "center 30%" };
+const WOMEN: TileProps = { href: "/women", image: images.womenRedTop, title: "Women", text: "Dresses, makeup, perfume, jewelry", position: "center 25%" };
+
+/**
+ * Bento grid: gadgets and clothing, the three departments, then beauty (perfumes, jewelry, makeup).
+ * A signed-in shopper's own department takes the bigger tile and is tagged "For you".
+ */
+export default function Departments({ audience }: { audience?: "men" | "women" }) {
+    const mine = audience === "men" ? MEN : WOMEN;
+    const other = audience === "men" ? WOMEN : MEN;
+    const forYou = audience ? "For you" : undefined;
+
     return (
         <section className={`${sectionPadding} py-20 md:py-28`} aria-labelledby="departments-heading">
             <Reveal className="mb-12 flex flex-wrap items-end justify-between gap-6">
                 <div>
-                    <p className={sectionEyebrow}>Two worlds, one store</p>
+                    <p className={sectionEyebrow}>Tech, fashion &amp; beauty</p>
                     <h2 id="departments-heading" className={`${sectionTitle} mt-3 max-w-xl`}>What are you shopping for today?</h2>
                 </div>
-                <p className="max-w-sm text-gray-600">From next-gen consoles to the outfit you&apos;ll wear while playing them. Pick a lane, or browse both.</p>
+                <p className="max-w-sm text-gray-600">From next-gen consoles to the outfit, the scent and the finishing touches. Pick a lane, or browse them all.</p>
             </Reveal>
             <div className="grid auto-rows-[260px] gap-4 md:auto-rows-[300px] md:grid-cols-6 md:gap-5">
                 <Reveal className="md:col-span-4 md:row-span-2">
@@ -62,13 +72,22 @@ export default function Departments() {
                     <Tile href="/shop?category=clothing" image={images.storeRack} tag="Clothing" title="Wardrobe edit" text="Everyday style for everyone" />
                 </Reveal>
                 <Reveal className="md:col-span-2" delay={200}>
-                    <Tile href="/men" image={images.menCasualWall} title="Men" text="Shirts, shoes, watches" position="center 30%" />
+                    <Tile {...other} />
                 </Reveal>
                 <Reveal className="md:col-span-3" delay={100}>
-                    <Tile href="/women" image={images.womenRedTop} title="Women" text="Dresses, bags, jackets" position="center 25%" />
+                    <Tile {...mine} tag={forYou} />
                 </Reveal>
                 <Reveal className="md:col-span-3" delay={200}>
                     <Tile href="/kids" image={images.kidsFriends} title="Kids & Teens" text="Hoodies, sneakers, games" position="center 30%" />
+                </Reveal>
+                <Reveal className="md:col-span-2" delay={100}>
+                    <Tile href="/shop?category=perfumes" image={audience === "men" ? images.catCologne : images.catPerfumeRose} tag="New" title="Perfumes" text="Signature scents & body mists" />
+                </Reveal>
+                <Reveal className="md:col-span-2" delay={200}>
+                    <Tile href="/shop?category=jewelry" image={audience === "men" ? images.catMenBracelet : images.catNecklace} tag="New" title="Jewelry" text="Necklaces, rings, bracelets" />
+                </Reveal>
+                <Reveal className="md:col-span-2" delay={300}>
+                    <Tile href="/shop?category=makeup" image={images.catMakeupPalette} tag="New" title="Makeup" text="Palettes, lips & kits" />
                 </Reveal>
             </div>
         </section>

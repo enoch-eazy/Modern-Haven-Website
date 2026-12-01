@@ -22,7 +22,7 @@ npm run dev               # http://localhost:5000
 | `npm run seed` | Add any missing delivery zones and starter products |
 | `npm run seed:reset` | **Delete all** products and delivery zones, then seed |
 | `npm run create-admin` | Create an admin, or promote an existing account |
-| `npm run email:preview` | Write the verification / reset emails to `api/email-preview-*.html` to view in a browser |
+| `npm run email:preview` | Write every email template to `api/email-previews/*.html` to view in a browser |
 
 ## Environment
 
@@ -35,10 +35,23 @@ npm run dev               # http://localhost:5000
 | `CORS_ORIGINS` | no | Comma-separated sites allowed to call the API from a browser |
 | `APP_URL` | no | Storefront URL, used for links in emails |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | in production | Any SMTP provider (Gmail app password, Brevo, Resend, Mailgun…). Port 465 uses TLS, others STARTTLS |
-| `MAIL_FROM` | no | e.g. `Modern Haven <no-reply@yourdomain.com>` |
+| `MAIL_FROM` | no | Default `Modern Haven <SMTP_USER>`. Gmail only sends from the account itself |
+| `ADMIN_NOTIFY_EMAILS` | no | Comma-separated inboxes for admin alerts. Default: `SMTP_USER` |
 
 Without SMTP settings, emails are printed to the console in development, and in production the
 endpoints that send email answer 503, so sign-ups can't complete until SMTP is configured.
+
+**Emails sent** (templates in `src/emails/`, preview with `npm run email:preview`):
+
+| When | Shopper gets | Admins get |
+|---|---|---|
+| Sign-up / forgot password | 6-digit code | |
+| Email verified (account created) | Welcome | New customer (says if they joined the newsletter) |
+| Paystack payment confirmed | Payment receipt | New paid order, with items and delivery details |
+| Newsletter form on the website | "You're on the list", with unsubscribe link | New subscriber |
+
+Welcome, receipt, newsletter and admin emails never fail the request they report on: a send error is logged
+instead. A payment confirmed by both the redirect and the webhook sends its receipt only once.
 
 ## Endpoints
 
@@ -75,11 +88,17 @@ Accounts created before email verification existed, and admins from `create-admi
 **Contact**
 - `POST /api/contact`: `{ fullName, email, phoneNumber?, subject?, message }`
 
+**Newsletter**
+- `POST /api/newsletter`: `{ email }`. Subscribes (or re-subscribes) and sends the welcome + admin emails. Same answer if already subscribed
+- `POST /api/newsletter/unsubscribe`: `{ token }` from the link in the welcome email
+- Ticking "Email me about new arrivals" at sign-up also subscribes the shopper once they verify
+
 **Admin** (for the upcoming admin console) 🛡️
-- `GET /api/admin/stats`: product, customer, order and revenue counts
+- `GET /api/admin/stats`: product, customer, order, revenue and subscriber counts
 - `GET /api/admin/orders?status=`, `PATCH /api/admin/orders/:id` `{ status?, paymentStatus? }`
 - `GET /api/admin/users?role=&q=`, `PATCH /api/admin/users/:id/role`
 - `GET /api/admin/messages?unread=true`, `PATCH /api/admin/messages/:id` `{ isRead }`
+- `GET /api/admin/subscribers?active=true|false`
 
 ## Deploying
 

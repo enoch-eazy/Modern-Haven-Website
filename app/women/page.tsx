@@ -18,10 +18,10 @@ export default function Women() {
                 eyebrow="Women"
                 plaintitle="Effortless"
                 highlightedtitle="every day"
-                description="Flowing dresses, sharp jackets, and the bags and accessories that pull it all together."
+                description="Flowing dresses and sharp jackets, plus the perfume, makeup and jewelry that pull it all together."
                 image={ImageWomenCarousel}
                 primaryCta={{ label: "Shop women's clothing", href: "/shop?category=clothing&audience=women" }}
-                secondaryCta={{ label: "Browse gadgets", href: "/shop?category=gadgets" }}
+                secondaryCta={{ label: "Shop makeup", href: "/shop?category=makeup" }}
             />
             <CategorySection sectionTitle="Shop women's categories" categoryItem={CategoryItemWomen} />
             <AboutCard

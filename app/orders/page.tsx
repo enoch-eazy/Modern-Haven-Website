@@ -7,14 +7,40 @@ import { Suspense, useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 import { HiOutlineCheckCircle } from "react-icons/hi2";
 import { apiFetch, type Order } from "@/lib/api";
-import { formatDate, formatPrice, STATUS_STYLES } from "@/lib/format";
+import { formatDate, formatPrice, PAYMENT_LABELS, STATUS_STYLES } from "@/lib/format";
+import { startPaystackPayment } from "@/lib/payments";
 import { buttonClasses } from "../ui/button";
+import { ButtonLabel, Skeleton } from "../ui/Spinner";
+
+function OrdersSkeleton() {
+    return (
+        <ul className="mt-8 space-y-6" role="status" aria-label="Loading your orders">
+            {Array.from({ length: 2 }, (_, i) => (
+                <li key={i} className="space-y-4 rounded-3xl bg-card p-6 ring-1 ring-gray-200">
+                    <div className="flex justify-between gap-3">
+                        <div className="space-y-2">
+                            <Skeleton className="h-4 w-48" />
+                            <Skeleton className="h-6 w-24" />
+                        </div>
+                        <Skeleton className="h-6 w-20 rounded-full" />
+                    </div>
+                    <Skeleton className="h-4" />
+                    <Skeleton className="h-4 w-5/6" />
+                    <Skeleton className="h-4 w-2/3" />
+                </li>
+            ))}
+        </ul>
+    );
+}
 
 function OrdersList() {
     const { data: session, status } = useSession();
     const placedId = useSearchParams().get("placed");
     const [orders, setOrders] = useState<Order[] | null>(null);
     const [error, setError] = useState<string | null>(null);
+    const [cancellingId, setCancellingId] = useState<string | null>(null);
+    const [payingId, setPayingId] = useState<string | null>(null);
+    const unpaidId = useSearchParams().get("unpaid");
 
     const load = useCallback(async () => {
         if (!session?.accessToken) return;
@@ -32,16 +58,30 @@ function OrdersList() {
 
     const cancel = async (order: Order) => {
         if (!session?.accessToken || !confirm("Cancel this order?")) return;
+        setCancellingId(order.id);
         try {
             await apiFetch(`/api/orders/${order.id}/cancel`, { method: "POST", token: session.accessToken });
+            await load();
             toast.success("Order cancelled");
-            load();
         } catch (e) {
             toast.error(e instanceof Error ? e.message : "Couldn't cancel the order");
+        } finally {
+            setCancellingId(null);
         }
     };
 
-    if (status === "loading") return <div className="min-h-[40vh]" />;
+    const pay = async (order: Order) => {
+        if (!session?.accessToken) return;
+        setPayingId(order.id);
+        try {
+            await startPaystackPayment(order.id, session.accessToken);
+        } catch (e) {
+            toast.error(e instanceof Error ? e.message : "We couldn't start the payment");
+            setPayingId(null);
+        }
+    };
+
+    if (status === "loading") return <OrdersSkeleton />;
     if (!session) {
         return (
             <div className="py-16 text-center">
@@ -62,8 +102,14 @@ function OrdersList() {
                     </div>
                 </div>
             )}
+            {unpaidId && (
+                <div className="mt-6 rounded-2xl bg-amber-50 p-4 text-amber-900 ring-1 ring-amber-200">
+                    <p className="font-semibold">Your order is saved but not paid yet</p>
+                    <p className="text-sm">Use the Pay button on the order below to try again.</p>
+                </div>
+            )}
             {error && <p className="mt-8 rounded-2xl bg-amber-50 p-4 text-amber-900">{error}</p>}
-            {!orders && !error && <div className="mt-8 h-40 animate-pulse rounded-3xl bg-gray-200" />}
+            {!orders && !error && <OrdersSkeleton />}
             {orders?.length === 0 && (
                 <div className="mt-8 rounded-3xl bg-card p-12 text-center ring-1 ring-gray-200">
                     <p className="text-lg font-semibold">No orders yet</p>
@@ -93,13 +139,41 @@ function OrdersList() {
                             <p>
                                 Delivery to {order.delivery.address} (near {order.delivery.landmark}) · {formatPrice(order.delivery.fee)}
                                 <br />
-                                Payment: <span className="capitalize">{order.paymentStatus}</span>
+                                Payment:{" "}
+                                {order.paymentStatus === "paid" ? (
+                                    <span className="font-semibold text-emerald-700">Paid{order.payment?.channel ? ` by ${order.payment.channel.replace(/_/g, " ")}` : ""}</span>
+                                ) : order.paymentStatus === "refunded" ? (
+                                    "Refunded"
+                                ) : order.paymentMethod === "paystack" ? (
+                                    <span className="font-semibold text-amber-700">Awaiting payment</span>
+                                ) : (
+                                    PAYMENT_LABELS.on_delivery
+                                )}
                             </p>
-                            {order.status === "pending" && (
-                                <button type="button" onClick={() => cancel(order)} className="font-semibold text-red-600 hover:underline">
-                                    Cancel order
+                            <div className="flex flex-wrap items-center gap-4">
+                            {order.paymentMethod === "paystack" && order.paymentStatus === "unpaid" && order.status !== "cancelled" && (
+                                <button
+                                    type="button"
+                                    onClick={() => pay(order)}
+                                    disabled={payingId !== null}
+                                    aria-busy={payingId === order.id}
+                                    className={buttonClasses({ size: "sm" })}
+                                >
+                                    <ButtonLabel loading={payingId === order.id} loadingText="Opening Paystack…">Pay {formatPrice(order.total)}</ButtonLabel>
                                 </button>
                             )}
+                            {order.status === "pending" && order.paymentStatus !== "paid" && (
+                                <button
+                                    type="button"
+                                    onClick={() => cancel(order)}
+                                    disabled={cancellingId !== null}
+                                    aria-busy={cancellingId === order.id}
+                                    className="inline-flex items-center gap-1.5 font-semibold text-red-600 hover:underline disabled:cursor-not-allowed disabled:opacity-60 disabled:no-underline"
+                                >
+                                    <ButtonLabel loading={cancellingId === order.id} loadingText="Cancelling…">Cancel order</ButtonLabel>
+                                </button>
+                            )}
+                            </div>
                         </div>
                     </li>
                 ))}
@@ -112,7 +186,7 @@ export default function OrdersPage() {
     return (
         <div className="mx-auto w-full max-w-4xl px-4 py-10 pb-20 sm:px-6 lg:px-8">
             <h1 className="text-3xl font-bold tracking-tight text-ink md:text-4xl">My orders</h1>
-            <Suspense>
+            <Suspense fallback={<OrdersSkeleton />}>
                 <OrdersList />
             </Suspense>
         </div>

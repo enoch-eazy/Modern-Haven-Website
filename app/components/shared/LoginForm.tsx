@@ -7,6 +7,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { EMAIL_NOT_VERIFIED } from "@/lib/api";
 import { buttonClasses } from "@/app/ui/button";
+import { ButtonLabel } from "@/app/ui/Spinner";
 import AuthShell from "./AuthShell";
 import PasswordInput from "./PasswordInput";
 
@@ -30,7 +31,9 @@ export default function LoginForm() {
     const submit = async (event: React.FormEvent) => {
         event.preventDefault();
         setLoading(true);
-        const result = await signIn("credentials", { email: form.email, password: form.password, redirect: false });
+        const result = await signIn("credentials", { email: form.email, password: form.password, redirect: false }).catch(() => ({
+            error: "We couldn't reach the server. Please try again.",
+        }));
         if (result?.error === EMAIL_NOT_VERIFIED) {
             // Correct password, but the email was never confirmed: send a fresh code and finish that step.
             const query = new URLSearchParams({ email: form.email.trim().toLowerCase(), resend: "1" });
@@ -39,11 +42,12 @@ export default function LoginForm() {
             router.push(`/verify-email?${query}`);
             return;
         }
-        setLoading(false);
         if (result?.error) {
+            setLoading(false);
             setError(result.error === "CredentialsSignin" ? "Incorrect email or password." : result.error);
             return;
         }
+        // Leave the spinner running until the next page replaces this one.
         router.push(callbackUrl);
         router.refresh();
     };
@@ -73,8 +77,8 @@ export default function LoginForm() {
                     </div>
                     <PasswordInput id="password" name="password" required autoComplete="current-password" value={form.password} onChange={update} placeholder="Your password" />
                 </div>
-                <button type="submit" disabled={loading} className={buttonClasses({ size: "lg", className: "w-full" })}>
-                    {loading ? "Logging in…" : "Log in"}
+                <button type="submit" disabled={loading} aria-busy={loading} className={buttonClasses({ size: "lg", className: "w-full" })}>
+                    <ButtonLabel loading={loading} loadingText="Logging in…">Log in</ButtonLabel>
                 </button>
             </form>
         </AuthShell>

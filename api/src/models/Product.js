@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 
-export const CATEGORIES = ["gadgets", "clothing"];
+export const CATEGORIES = ["gadgets", "clothing", "perfumes", "jewelry", "makeup"];
 export const AUDIENCES = ["men", "women", "kids", "unisex"];
 
 const productSchema = new mongoose.Schema(

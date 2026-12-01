@@ -1,17 +1,48 @@
 "use client";
 
 import Link from "next/link";
-import { HiMinus, HiOutlineShoppingBag, HiOutlineTrash, HiPlus } from "react-icons/hi2";
+import { useSession } from "next-auth/react";
+import { HiMinus, HiOutlineLockClosed, HiOutlineShoppingBag, HiOutlineTrash, HiPlus } from "react-icons/hi2";
+import CheckoutSteps from "../components/checkout/CheckoutSteps";
 import { formatPrice } from "@/lib/format";
 import { buttonClasses } from "../ui/button";
+import { Skeleton } from "../ui/Spinner";
 import { sectionPadding } from "../styles/styles";
 import { useCart } from "../components/cart/CartProvider";
 import ProductImage from "../components/product/ProductImage";
 
 export default function CartPage() {
     const { items, subtotal, count, ready, setQuantity, remove } = useCart();
+    const { status } = useSession();
 
-    if (!ready) return <div className="min-h-[50vh]" />;
+    if (!ready) {
+        return (
+            <div className={`${sectionPadding} py-10 pb-20`} role="status" aria-label="Loading your cart">
+                <Skeleton className="h-9 w-40" />
+                <Skeleton className="mt-2 h-4 w-16" />
+                <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_380px]">
+                    <div className="divide-y divide-gray-200 rounded-3xl bg-card ring-1 ring-gray-200">
+                        {Array.from({ length: 2 }, (_, i) => (
+                            <div key={i} className="flex gap-4 p-4 sm:p-6">
+                                <Skeleton className="size-24 shrink-0 rounded-2xl sm:size-28" />
+                                <div className="flex-1 space-y-3">
+                                    <Skeleton className="h-4 w-2/3" />
+                                    <Skeleton className="h-3 w-1/4" />
+                                    <Skeleton className="h-10 w-28 rounded-full" />
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                    <div className="h-fit space-y-4 rounded-3xl bg-card p-6 ring-1 ring-gray-200">
+                        <Skeleton className="h-5 w-36" />
+                        <Skeleton className="h-4" />
+                        <Skeleton className="h-4" />
+                        <Skeleton className="h-12 rounded-full" />
+                    </div>
+                </div>
+            </div>
+        );
+    }
 
     if (items.length === 0) {
         return (
@@ -20,7 +51,7 @@ export default function CartPage() {
                     <HiOutlineShoppingBag className="size-8" />
                 </span>
                 <h1 className="mt-6 text-3xl font-bold text-ink">Your cart is empty</h1>
-                <p className="mt-3 text-gray-600">Find something you love among our gadgets and clothing.</p>
+                <p className="mt-3 text-gray-600">Find something you love: gadgets, clothing, perfumes, jewelry and makeup.</p>
                 <Link href="/shop" className={buttonClasses({ className: "mt-8" })}>Start shopping</Link>
             </div>
         );
@@ -28,7 +59,8 @@ export default function CartPage() {
 
     return (
         <div className={`${sectionPadding} py-10 pb-20`}>
-            <h1 className="text-3xl font-bold tracking-tight text-ink md:text-4xl">Your cart</h1>
+            <CheckoutSteps current="Cart" />
+            <h1 className="mt-8 text-3xl font-bold tracking-tight text-ink md:text-4xl">Your cart</h1>
             <p className="mt-1 text-gray-600">{count} item{count === 1 ? "" : "s"}</p>
 
             <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_380px]">
@@ -91,9 +123,21 @@ export default function CartPage() {
                             <dd className="text-gray-500">Calculated at checkout</dd>
                         </div>
                     </dl>
-                    <Link href="/checkout" className={buttonClasses({ size: "lg", className: "mt-6 w-full" })}>
-                        Proceed to checkout
-                    </Link>
+                    {status === "unauthenticated" ? (
+                        <>
+                            <Link href="/login?callbackUrl=/checkout" className={buttonClasses({ size: "lg", className: "mt-6 w-full" })}>
+                                <HiOutlineLockClosed className="size-5" /> Log in to check out
+                            </Link>
+                            <p className="mt-3 text-center text-xs text-gray-500">
+                                You need an account to pay and track delivery. New here?{" "}
+                                <Link href="/signup?callbackUrl=/checkout" className="font-semibold text-brand-700 underline underline-offset-2">Create one</Link>
+                            </p>
+                        </>
+                    ) : (
+                        <Link href="/checkout" className={buttonClasses({ size: "lg", className: "mt-6 w-full" })}>
+                            Proceed to checkout
+                        </Link>
+                    )}
                     <Link href="/shop" className="mt-4 block text-center text-sm font-semibold text-brand-700 hover:underline">
                         Continue shopping
                     </Link>

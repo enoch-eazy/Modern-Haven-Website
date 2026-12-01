@@ -15,6 +15,9 @@ export const FooterShopLinks = [
     { name: "All products", link: ApplicationRoutes.Shop },
     { name: "Gadgets", link: ApplicationRoutes.Gadgets },
     { name: "Clothing", link: ApplicationRoutes.Clothing },
+    { name: "Perfumes", link: ApplicationRoutes.Perfumes },
+    { name: "Jewelry", link: ApplicationRoutes.Jewelry },
+    { name: "Makeup", link: ApplicationRoutes.Makeup },
     { name: "Men", link: ApplicationRoutes.Men },
     { name: "Women", link: ApplicationRoutes.Women },
     { name: "Kids & Teens", link: ApplicationRoutes.Kids },
@@ -25,22 +28,30 @@ export const FooterHelpLinks = [
     { name: "Contact", link: ApplicationRoutes.Contact },
     { name: "My orders", link: ApplicationRoutes.Orders },
     { name: "Cart", link: ApplicationRoutes.Cart },
+    { name: "Terms & Privacy", link: "/terms" },
 ]
+
+/** The store's public inbox, set with NEXT_PUBLIC_STORE_EMAIL. Hidden from the site until it's set. */
+export const STORE_EMAIL = process.env.NEXT_PUBLIC_STORE_EMAIL?.trim() || undefined
+export const STORE_PHONE = { display: "+234 907 341 0982", href: "tel:+2349073410982" }
+export const STORE_LOCATION = { display: "Lagos, Nigeria", href: "https://www.google.com/maps/search/?api=1&query=Lagos%2C%20Nigeria" }
 
 export const Contact = [
     {
-        name: "+234 907 341 0982",
-        href: "tel:+2349073410982",
+        name: STORE_PHONE.display,
+        href: STORE_PHONE.href,
         icons: createElement(HiOutlinePhone, { className: "size-4" })
     },
+    ...(STORE_EMAIL
+        ? [{
+            name: STORE_EMAIL,
+            href: `mailto:${STORE_EMAIL}`,
+            icons: createElement(HiOutlineEnvelope, { className: "size-4" })
+        }]
+        : []),
     {
-        name: "jesulanaenoch@gmail.com",
-        href: "mailto:jesulanaenoch@gmail.com",
-        icons: createElement(HiOutlineEnvelope, { className: "size-4" })
-    },
-    {
-        name: "25 Fadare Street, Mile 12, Lagos, Nigeria",
-        href: "https://maps.app.goo.gl/SYgvtehGYS3Btdk16",
+        name: STORE_LOCATION.display,
+        href: STORE_LOCATION.href,
         icons: createElement(HiOutlineMapPin, { className: "size-4" })
     },
 ]

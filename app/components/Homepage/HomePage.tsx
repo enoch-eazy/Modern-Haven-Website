@@ -8,14 +8,31 @@ import Category from "./Category";
 import NewArrivals from "./NewArrivals";
 import HeroBanner from "../shared/HeroBanner";
 
-export default function HomePage() {
+interface HomePageProps {
+    /** The signed-in shopper's department (from the gender they gave at sign-up), if any. */
+    audience?: "men" | "women";
+    firstName?: string;
+}
+
+export default function HomePage({ audience, firstName }: HomePageProps) {
     return (
         <>
             <HeroSection />
             <Marquee />
-            <ValueProps />
-            <Departments />
-            <FeaturedProducts />
+            {/* Signed-in shoppers get their picks straight after the hero; everyone else sees the departments first. */}
+            {audience ? (
+                <>
+                    <FeaturedProducts audience={audience} firstName={firstName} />
+                    <Departments audience={audience} />
+                    <ValueProps />
+                </>
+            ) : (
+                <>
+                    <ValueProps />
+                    <Departments />
+                    <FeaturedProducts />
+                </>
+            )}
             <NewArrivals />
             <Category />
             <AboutSection />

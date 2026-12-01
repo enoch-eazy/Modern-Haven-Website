@@ -5,24 +5,66 @@ import { useRouter } from "next/navigation";
 import { signOut, useSession } from "next-auth/react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { ApiError, apiFetch, type DeliveryZone, type Order } from "@/lib/api";
+import { HiOutlineBanknotes, HiOutlineCreditCard, HiOutlineLockClosed } from "react-icons/hi2";
+import { ApiError, apiFetch, type DeliveryZone, type Order, type PaymentMethod } from "@/lib/api";
 import { formatPrice } from "@/lib/format";
+import { fetchPaymentConfig, startPaystackPayment } from "@/lib/payments";
 import { buttonClasses } from "../ui/button";
+import Listbox from "../ui/Listbox";
+import PhoneInput, { isValidPhone } from "../ui/PhoneInput";
+import { ButtonLabel, PageLoader, Skeleton } from "../ui/Spinner";
 import { sectionPadding } from "../styles/styles";
 import { Icons } from "../ui/icons";
 import { useCart } from "../components/cart/CartProvider";
+import CheckoutSteps from "../components/checkout/CheckoutSteps";
 import ProductImage from "../components/product/ProductImage";
 
 type FieldErrors = Partial<Record<"address" | "landmark" | "phoneNumber", string>>;
 
-function FieldError({ message }: { message?: string }) {
+function FieldError({ id, message }: { id: string; message?: string }) {
     if (!message) return null;
     return (
-        <span className="mt-1.5 flex items-center gap-1.5 text-sm text-amber-700">
+        <span id={id} className="mt-1.5 flex items-center gap-1.5 text-sm text-amber-700">
             <Icons.OutlineWarningIcon width={16} height={16} /> {message}
         </span>
     );
 }
+
+function CheckoutSkeleton() {
+    return (
+        <div className={`${sectionPadding} py-10 pb-20`} role="status" aria-label="Loading checkout">
+            <Skeleton className="h-7 w-full max-w-xl rounded-full" />
+            <Skeleton className="mt-8 h-9 w-48" />
+            <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_400px]">
+                <div className="space-y-5 rounded-3xl bg-card p-6 ring-1 ring-gray-200 md:p-8">
+                    <Skeleton className="h-5 w-40" />
+                    {Array.from({ length: 4 }, (_, i) => <Skeleton key={i} className="h-12" />)}
+                </div>
+                <div className="space-y-4 rounded-3xl bg-card p-6 ring-1 ring-gray-200">
+                    <Skeleton className="h-5 w-32" />
+                    <Skeleton className="h-14" />
+                    <Skeleton className="h-14" />
+                    <Skeleton className="h-12 rounded-full" />
+                </div>
+            </div>
+        </div>
+    );
+}
+
+const PAYMENT_OPTIONS: { value: PaymentMethod; title: string; text: string; icon: React.ReactNode }[] = [
+    {
+        value: "paystack",
+        title: "Pay now",
+        text: "Card, bank transfer or USSD through Paystack's secure checkout.",
+        icon: <HiOutlineCreditCard className="size-6" />,
+    },
+    {
+        value: "on_delivery",
+        title: "Pay on delivery",
+        text: "Pay by cash or transfer when your order arrives. We'll call to confirm first.",
+        icon: <HiOutlineBanknotes className="size-6" />,
+    },
+];
 
 export default function CheckoutPage() {
     const router = useRouter();
@@ -30,22 +72,45 @@ export default function CheckoutPage() {
     const { items, subtotal, ready, clear } = useCart();
     const [zones, setZones] = useState<DeliveryZone[] | null>(null);
     const [zonesError, setZonesError] = useState<string | null>(null);
+    const [paystackEnabled, setPaystackEnabled] = useState<boolean | null>(null);
+    const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("paystack");
     const [form, setForm] = useState({ address: "", landmark: "", phoneNumber: "", notes: "" });
     const [errors, setErrors] = useState<FieldErrors>({});
     const [submitting, setSubmitting] = useState(false);
+    const [leaving, setLeaving] = useState<string | null>(null);
 
     useEffect(() => {
         apiFetch<{ zones: DeliveryZone[] }>("/api/delivery-zones")
             .then(({ zones }) => setZones(zones))
             .catch((error) => setZonesError(error instanceof Error ? error.message : "Couldn't load delivery areas"));
+        fetchPaymentConfig().then(({ paystack }) => {
+            setPaystackEnabled(paystack);
+            if (!paystack) setPaymentMethod("on_delivery");
+        });
     }, []);
+
+    // Pre-fill from the address and phone saved at sign-up, without overwriting anything typed.
+    useEffect(() => {
+        if (!session?.accessToken) return;
+        apiFetch<{ user: { phoneNumber?: string; defaultAddress?: { address?: string; landmark?: string } } }>("/api/auth/me", {
+            token: session.accessToken,
+        })
+            .then(({ user }) =>
+                setForm((current) => ({
+                    ...current,
+                    address: current.address || user.defaultAddress?.address || "",
+                    landmark: current.landmark || user.defaultAddress?.landmark || "",
+                    phoneNumber: current.phoneNumber || user.phoneNumber || "",
+                })),
+            )
+            .catch(() => {}); // Pre-filling is a convenience; the form still works empty.
+    }, [session?.accessToken]);
 
     const zone = zones?.find((z) => z.name === form.landmark);
     const total = subtotal + (zone?.fee ?? 0);
 
-    const update = (event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
-        const { name, value } = event.target;
-        setForm((current) => ({ ...current, [name]: name === "phoneNumber" ? value.replace(/[^\d+]/g, "") : value }));
+    const setField = (name: keyof typeof form, value: string) => {
+        setForm((current) => ({ ...current, [name]: value }));
         setErrors((current) => ({ ...current, [name]: undefined }));
     };
 
@@ -53,28 +118,29 @@ export default function CheckoutPage() {
         const next: FieldErrors = {};
         if (form.address.trim().length < 5) next.address = "Please enter your delivery address";
         if (!form.landmark) next.landmark = "Please select the closest landmark";
-        if (!/^\+?\d{7,15}$/.test(form.phoneNumber)) next.phoneNumber = "Enter a phone number we can reach you on";
+        if (!isValidPhone(form.phoneNumber)) next.phoneNumber = "Enter a phone number we can reach you on";
         setErrors(next);
-        return Object.keys(next).length === 0;
+        const first = Object.keys(next)[0];
+        if (first) document.getElementById(first)?.focus();
+        return !first;
     };
 
     const placeOrder = async (event: React.FormEvent) => {
         event.preventDefault();
         if (!validate() || !session?.accessToken) return;
         setSubmitting(true);
+        let order: Order;
         try {
-            const { order } = await apiFetch<{ order: Order }>("/api/orders", {
+            ({ order } = await apiFetch<{ order: Order }>("/api/orders", {
                 method: "POST",
                 token: session.accessToken,
                 body: JSON.stringify({
                     items: items.map((item) => ({ productId: item.productId, quantity: item.quantity })),
                     delivery: { address: form.address, landmark: form.landmark, phoneNumber: form.phoneNumber },
+                    paymentMethod,
                     notes: form.notes || undefined,
                 }),
-            });
-            clear();
-            toast.success("Order placed! We'll be in touch to confirm.");
-            router.push(`/orders?placed=${order.id}`);
+            }));
         } catch (error) {
             if (error instanceof ApiError && error.status === 401) {
                 toast.error("Your session has expired. Please log in again.");
@@ -82,12 +148,33 @@ export default function CheckoutPage() {
                 return;
             }
             toast.error(error instanceof Error ? error.message : "We couldn't place your order");
-        } finally {
             setSubmitting(false);
+            return;
+        }
+
+        // The order now holds the items (and their stock), so the cart can be emptied either way.
+        // Swap to a loader first, so "Nothing to check out" never flashes.
+        if (paymentMethod === "on_delivery") {
+            setLeaving("Taking you to your orders…");
+            clear();
+            toast.success("Order placed! We'll call you to confirm delivery.");
+            router.push(`/orders?placed=${order.id}`);
+            return;
+        }
+
+        setLeaving("Opening secure payment…");
+        clear();
+        try {
+            await startPaystackPayment(order.id, session.accessToken);
+        } catch (error) {
+            // The order exists but isn't paid: they can retry from the orders page.
+            toast.error(error instanceof Error ? error.message : "We couldn't start the payment");
+            router.push(`/orders?unpaid=${order.id}`);
         }
     };
 
-    if (!ready || status === "loading") return <div className="min-h-[50vh]" />;
+    if (leaving) return <PageLoader label={leaving} />;
+    if (!ready || status === "loading") return <CheckoutSkeleton />;
 
     if (items.length === 0) {
         return (
@@ -101,59 +188,141 @@ export default function CheckoutPage() {
 
     if (!session) {
         return (
-            <div className="mx-auto max-w-md px-4 py-24 text-center">
-                <h1 className="text-3xl font-bold text-ink">Log in to check out</h1>
-                <p className="mt-3 text-gray-600">You need an account so you can track your order. Your cart will be waiting.</p>
-                <div className="mt-8 flex justify-center gap-3">
-                    <Link href="/login?callbackUrl=/checkout" className={buttonClasses()}>Log in</Link>
-                    <Link href="/signup?callbackUrl=/checkout" className={buttonClasses({ variant: "outline" })}>Create account</Link>
+            <div className={`${sectionPadding} py-10 pb-20`}>
+                <CheckoutSteps current="Delivery" />
+                <div className="mx-auto mt-16 max-w-md text-center">
+                    <span className="mx-auto grid size-16 place-items-center rounded-full bg-brand-50 text-brand-700">
+                        <HiOutlineLockClosed className="size-8" />
+                    </span>
+                    <h1 className="mt-6 text-3xl font-bold text-ink">Log in to pay</h1>
+                    <p className="mt-3 text-gray-600">
+                        You need an account to pay and track your delivery. It takes a minute, and your cart will be waiting right here.
+                    </p>
+                    <div className="mt-8 flex justify-center gap-3">
+                        <Link href="/login?callbackUrl=/checkout" className={buttonClasses()}>Log in</Link>
+                        <Link href="/signup?callbackUrl=/checkout" className={buttonClasses({ variant: "outline" })}>Create account</Link>
+                    </div>
                 </div>
             </div>
         );
     }
 
+    const methods = PAYMENT_OPTIONS.filter((option) => option.value !== "paystack" || paystackEnabled);
+    const payLabel = paymentMethod === "paystack" ? `Pay ${formatPrice(total)}` : "Place order";
+
     return (
         <div className={`${sectionPadding} py-10 pb-20`}>
-            <Link href="/cart" className="inline-flex items-center gap-2 text-sm font-semibold text-gray-600 hover:text-ink">
-                <Icons.ArrowLeft /> Back to cart
-            </Link>
-            <h1 className="mt-4 text-3xl font-bold tracking-tight text-ink md:text-4xl">Checkout</h1>
+            <CheckoutSteps current="Delivery" />
+            <div className="mt-8 flex flex-wrap items-end justify-between gap-3">
+                <h1 className="text-3xl font-bold tracking-tight text-ink md:text-4xl">Checkout</h1>
+                <Link href="/cart" className="inline-flex items-center gap-2 text-sm font-semibold text-gray-600 hover:text-ink">
+                    <Icons.ArrowLeft /> Back to cart
+                </Link>
+            </div>
 
             <form onSubmit={placeOrder} noValidate className="mt-8 grid gap-8 lg:grid-cols-[1fr_400px]">
-                <section className="rounded-3xl bg-card p-6 ring-1 ring-gray-200 md:p-8" aria-labelledby="delivery-heading">
-                    <h2 id="delivery-heading" className="text-lg font-semibold text-gray-900">Delivery details</h2>
-                    <div className="mt-6 grid gap-5">
-                        <div>
-                            <label htmlFor="address" className="mb-1.5 block text-sm font-medium text-gray-800">Delivery address</label>
-                            <input id="address" name="address" value={form.address} onChange={update} autoComplete="street-address" placeholder="House number, street, area" aria-invalid={!!errors.address} className="input-field" />
-                            <FieldError message={errors.address} />
+                <div className="space-y-8">
+                    <section className="rounded-3xl bg-card p-6 ring-1 ring-gray-200 md:p-8" aria-labelledby="delivery-heading">
+                        <h2 id="delivery-heading" className="text-lg font-semibold text-gray-900">1. Delivery details</h2>
+                        <div className="mt-6 grid gap-5">
+                            <div>
+                                <label htmlFor="address" className="mb-1.5 block text-sm font-medium text-gray-800">Delivery address</label>
+                                <input
+                                    id="address"
+                                    value={form.address}
+                                    onChange={(event) => setField("address", event.target.value)}
+                                    autoComplete="street-address"
+                                    placeholder="House number, street, area"
+                                    aria-invalid={!!errors.address}
+                                    aria-describedby={errors.address ? "address-error" : undefined}
+                                    className="input-field"
+                                />
+                                <FieldError id="address-error" message={errors.address} />
+                            </div>
+                            <div>
+                                <label id="landmark-label" htmlFor="landmark" className="mb-1.5 block text-sm font-medium text-gray-800">
+                                    Closest landmark <span className="font-normal text-gray-500">(each has its own delivery fee)</span>
+                                </label>
+                                <Listbox
+                                    id="landmark"
+                                    aria-labelledby="landmark-label"
+                                    options={(zones ?? []).map((z) => ({ value: z.name, label: z.name, hint: formatPrice(z.fee) }))}
+                                    value={form.landmark}
+                                    onChange={(value) => setField("landmark", value)}
+                                    disabled={!zones?.length}
+                                    invalid={!!errors.landmark}
+                                    aria-describedby={errors.landmark ? "landmark-error" : undefined}
+                                    placeholder={zones ? "Select the landmark closest to you" : "Loading delivery areas…"}
+                                />
+                                <FieldError id="landmark-error" message={errors.landmark ?? zonesError ?? undefined} />
+                                {zones && zones.length === 0 && (
+                                    <p className="mt-1.5 text-sm text-gray-600">Delivery areas haven&apos;t been set up yet. Please <Link href="/contact" className="underline">contact us</Link>.</p>
+                                )}
+                            </div>
+                            <div>
+                                <label htmlFor="phoneNumber" className="mb-1.5 block text-sm font-medium text-gray-800">Phone number</label>
+                                <PhoneInput
+                                    id="phoneNumber"
+                                    value={form.phoneNumber}
+                                    onChange={(value) => setField("phoneNumber", value)}
+                                    invalid={!!errors.phoneNumber}
+                                    aria-describedby={errors.phoneNumber ? "phoneNumber-error" : undefined}
+                                />
+                                <FieldError id="phoneNumber-error" message={errors.phoneNumber} />
+                            </div>
+                            <div>
+                                <label htmlFor="notes" className="mb-1.5 block text-sm font-medium text-gray-800">Notes <span className="font-normal text-gray-500">(optional)</span></label>
+                                <textarea
+                                    id="notes"
+                                    value={form.notes}
+                                    onChange={(event) => setField("notes", event.target.value)}
+                                    rows={3}
+                                    maxLength={500}
+                                    placeholder="Gate colour, best time to deliver…"
+                                    className="input-field resize-none"
+                                />
+                            </div>
                         </div>
-                        <div>
-                            <label htmlFor="landmark" className="mb-1.5 block text-sm font-medium text-gray-800">
-                                Closest landmark <span className="font-normal text-gray-500">(each has its own delivery fee)</span>
-                            </label>
-                            <select id="landmark" name="landmark" value={form.landmark} onChange={update} aria-invalid={!!errors.landmark} className="input-field" disabled={!zones}>
-                                <option value="">{zones ? "Select the landmark closest to you" : "Loading delivery areas…"}</option>
-                                {zones?.map((z) => (
-                                    <option key={z.id} value={z.name}>{z.name} ({formatPrice(z.fee)})</option>
-                                ))}
-                            </select>
-                            <FieldError message={errors.landmark ?? zonesError ?? undefined} />
-                            {zones && zones.length === 0 && (
-                                <p className="mt-1.5 text-sm text-gray-600">Delivery areas haven&apos;t been set up yet. Please <Link href="/contact" className="underline">contact us</Link>.</p>
-                            )}
-                        </div>
-                        <div>
-                            <label htmlFor="phoneNumber" className="mb-1.5 block text-sm font-medium text-gray-800">Phone number</label>
-                            <input id="phoneNumber" name="phoneNumber" type="tel" inputMode="tel" value={form.phoneNumber} onChange={update} autoComplete="tel" placeholder="08012345678" aria-invalid={!!errors.phoneNumber} className="input-field" />
-                            <FieldError message={errors.phoneNumber} />
-                        </div>
-                        <div>
-                            <label htmlFor="notes" className="mb-1.5 block text-sm font-medium text-gray-800">Notes <span className="font-normal text-gray-500">(optional)</span></label>
-                            <textarea id="notes" name="notes" value={form.notes} onChange={update} rows={3} maxLength={500} placeholder="Gate colour, best time to deliver…" className="input-field resize-none" />
-                        </div>
-                    </div>
-                </section>
+                    </section>
+
+                    <section className="rounded-3xl bg-card p-6 ring-1 ring-gray-200 md:p-8" aria-labelledby="payment-heading">
+                        <h2 id="payment-heading" className="text-lg font-semibold text-gray-900">2. Payment</h2>
+                        {paystackEnabled === null ? (
+                            <div className="mt-6 grid gap-3 sm:grid-cols-2"><Skeleton className="h-28" /><Skeleton className="h-28" /></div>
+                        ) : (
+                            <div role="radiogroup" aria-labelledby="payment-heading" className="mt-6 grid gap-3 sm:grid-cols-2">
+                                {methods.map((option) => {
+                                    const selected = paymentMethod === option.value;
+                                    return (
+                                        <label
+                                            key={option.value}
+                                            className={`flex gap-3 rounded-2xl p-4 ring-1 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-500 ${
+                                                selected ? "bg-brand-50 ring-2 ring-volt-400" : "ring-gray-200 hover:ring-gray-400"
+                                            }`}
+                                        >
+                                            <input
+                                                type="radio"
+                                                name="paymentMethod"
+                                                value={option.value}
+                                                checked={selected}
+                                                onChange={() => setPaymentMethod(option.value)}
+                                                className="sr-only"
+                                            />
+                                            <span className={selected ? "text-volt-400" : "text-gray-500"}>{option.icon}</span>
+                                            <span>
+                                                <span className="block font-semibold text-gray-900">{option.title}</span>
+                                                <span className="mt-1 block text-sm text-gray-600">{option.text}</span>
+                                            </span>
+                                        </label>
+                                    );
+                                })}
+                            </div>
+                        )}
+                        {paystackEnabled === false && (
+                            <p className="mt-3 text-sm text-gray-500">Online payment is coming soon. For now, you pay when your order arrives.</p>
+                        )}
+                    </section>
+                </div>
 
                 <aside className="h-fit rounded-3xl bg-card p-6 ring-1 ring-gray-200 lg:sticky lg:top-32" aria-labelledby="summary-heading">
                     <h2 id="summary-heading" className="text-lg font-semibold text-gray-900">Your order</h2>
@@ -176,10 +345,17 @@ export default function CheckoutPage() {
                         <div className="flex justify-between"><dt className="text-gray-600">Delivery</dt><dd className="font-semibold">{zone ? formatPrice(zone.fee) : "Select a landmark"}</dd></div>
                         <div className="flex justify-between border-t border-gray-200 pt-3 text-base"><dt className="font-semibold">Total</dt><dd className="font-bold text-ink">{formatPrice(total)}</dd></div>
                     </dl>
-                    <button type="submit" disabled={submitting || !zones?.length} className={buttonClasses({ size: "lg", className: "mt-6 w-full" })}>
-                        {submitting ? "Placing order…" : "Place order"}
+                    <button type="submit" disabled={submitting || !zones?.length || paystackEnabled === null} aria-busy={submitting} className={buttonClasses({ size: "lg", className: "mt-6 w-full" })}>
+                        <ButtonLabel loading={submitting} loadingText={paymentMethod === "paystack" ? "Starting payment…" : "Placing order…"}>
+                            {paymentMethod === "paystack" && <HiOutlineLockClosed className="size-5" />}
+                            {payLabel}
+                        </ButtonLabel>
                     </button>
-                    <p className="mt-3 text-center text-xs text-gray-500">We&apos;ll contact you on your phone number to confirm your order and payment.</p>
+                    <p className="mt-3 text-center text-xs text-gray-500">
+                        {paymentMethod === "paystack"
+                            ? "You'll be taken to Paystack to pay securely. We never see your card details."
+                            : "We'll contact you on your phone number to confirm your order."}
+                    </p>
                 </aside>
             </form>
         </div>

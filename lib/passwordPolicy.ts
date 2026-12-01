@@ -1,4 +1,4 @@
-// Mirrors api/src/utils/passwordPolicy.js so the form can show live feedback.
+// Mirrors src/utils/passwordPolicy.js in the modern-haven-admin-api repo so the form can show live feedback.
 // The API is the source of truth: keep the two in step when changing a rule.
 
 export const PASSWORD_MIN = 10;

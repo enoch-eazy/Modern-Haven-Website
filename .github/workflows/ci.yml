@@ -6,22 +6,7 @@ on:
   pull_request:
 
 jobs:
-  api:
-    name: API tests
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: api
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: api/package-lock.json
-      - run: npm ci
-      - run: npm test
-
+  # The API lives in its own repo (enoch-eazy/modern-haven-admin-api) and is tested there.
   web:
     name: Storefront build
     runs-on: ubuntu-latest
@@ -34,4 +19,4 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          NEXT_PUBLIC_API_URL: http://localhost:5000
+          NEXT_PUBLIC_API_URL: http://localhost:5050

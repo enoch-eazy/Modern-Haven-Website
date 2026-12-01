@@ -1,4 +1,4 @@
-# The Express API is deployed on its own (see api/README.md).
-# Without this, Vercel treats a root-level api/ folder as serverless functions.
+# The API lives in its own repo (modern-haven-admin-api). This guards against a root-level api/
+# folder ever coming back, since Vercel would treat it as serverless functions.
 # The leading slash matters: a bare `api` would also strip app/api (NextAuth) from the deploy.
 /api

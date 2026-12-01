@@ -1,6 +1,6 @@
-// Client for the Modern Haven API (see /api). Works in both server and client components.
+// Client for the Modern Haven API (repo: modern-haven-admin-api). Works in both server and client components.
 
-const PUBLIC_API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000";
+const PUBLIC_API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5050";
 // Server code can use a private/internal URL if one is set.
 export const API_URL = (
     (typeof window === "undefined" ? process.env.API_URL : undefined) ?? PUBLIC_API_URL
